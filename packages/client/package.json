@@ -1,0 +1,21 @@
+{
+  "name": "@cosmic-jump/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsx ../../packages/client/scripts/check-bundle.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@cosmic-jump/core": "workspace:*",
+    "@cosmic-jump/shared": "workspace:*",
+    "@mysten/dapp-kit-core": "^2.0.1",
+    "@mysten/sui": "^3.0.1"
+  },
+  "devDependencies": {
+    "@cosmic-jump/bands": "workspace:*",
+    "vite": "^5.4.10"
+  }
+}

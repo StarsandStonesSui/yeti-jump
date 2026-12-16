@@ -1,0 +1,17 @@
+{
+  "set": "ice",
+  "anchorX": 9,
+  "anchorY": 12,
+  "sprites": {
+    "angled": "platforms/ice/angled.webp",
+    "breakable": "platforms/ice/breakable.webp",
+    "chunkFrames": "platforms/ice/chunks.json",
+    "chunks": "platforms/ice/chunks.webp",
+    "moving": "platforms/ice/moving.webp",
+    "solid": "platforms/ice/solid.webp",
+    "spring": "platforms/ice/spring.webp",
+    "static": "platforms/ice/static.webp",
+    "thorny": "platforms/ice/thorny.webp",
+    "vanishing": "platforms/ice/vanishing.webp"
+  }
+}

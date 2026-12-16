@@ -1,0 +1,47 @@
+{
+  "band": 2,
+  "name": "Dust Season",
+  "fallbackBase": "#5A4326",
+  "accent": "#E8A54B",
+  "platformSet": "arid",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "b1db28eebfc9/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "b1db28eebfc9/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "b1db28eebfc9/prop_wind_pump.webp",
+      "metres": 1130,
+      "x": 270,
+      "width": 140,
+      "height": 309
+    },
+    {
+      "src": "b1db28eebfc9/prop_vulture.webp",
+      "metres": 1300,
+      "x": 24,
+      "width": 110,
+      "height": 164
+    },
+    {
+      "src": "b1db28eebfc9/prop_rope_ladder.webp",
+      "metres": 1440,
+      "x": 300,
+      "width": 80,
+      "height": 208
+    }
+  ]
+}

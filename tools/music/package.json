@@ -1,0 +1,10 @@
+{
+  "name": "@cosmic-jump/music",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only: publishes the cut music loops under their bands' scene slugs (prompt M1). Never a runtime dependency.",
+  "devDependencies": {
+    "@cosmic-jump/bands": "workspace:*"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "band": 4,
+  "name": "Thunderhead",
+  "fallbackBase": "#242C33",
+  "accent": "#7FD4E8",
+  "platformSet": "storm",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "ffcbbc1af20d/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "ffcbbc1af20d/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "ffcbbc1af20d/prop_storm_kite.webp",
+      "metres": 2120,
+      "x": 285,
+      "width": 120,
+      "height": 193
+    },
+    {
+      "src": "ffcbbc1af20d/prop_rowboat.webp",
+      "metres": 2300,
+      "x": 20,
+      "width": 150,
+      "height": 160
+    },
+    {
+      "src": "ffcbbc1af20d/prop_lightning_rod.webp",
+      "metres": 2440,
+      "x": 300,
+      "width": 80,
+      "height": 140
+    }
+  ]
+}

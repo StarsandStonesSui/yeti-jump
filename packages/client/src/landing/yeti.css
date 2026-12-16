@@ -1,0 +1,520 @@
+/*
+ * Yeti Jump's landing page (amendment 6, decision D).
+ *
+ * **It is the landing page's stylesheet with a different set of colours.**
+ * Every rule, every shape, every breakpoint is `landing.css`'s, imported
+ * whole; what is here is the palette it reads from, redefined, plus the two
+ * places a colour was written into a rule rather than taken from a token.
+ *
+ * That is the whole of the re-skin on purpose. A second copy of 1,100 lines
+ * of layout would be two pages to fix every time one of them was wrong, and
+ * the hackathon section is meant to look like the same game in different
+ * colours, because it is.
+ *
+ * The values are `YETI` in `tools/assets/src/brand.ts`, which is what the
+ * Yeti wordmarks are drawn with - the same arrangement `brand.css` and
+ * `BRAND` have, and `yeti-brand.test.ts` holds the two together.
+ */
+
+@import "./landing.css";
+
+/*
+ * The screens' palette, in ice and snow.
+ *
+ * Only the tokens move. `--gold` is still the name of "the accent", because
+ * renaming it here would mean renaming it in every rule that reads it; what
+ * it holds is a bright glacier blue.
+ */
+:root {
+  --navy: #0a1c3b;
+  --gold: #6fd3ff;
+  --gold-bright: #a8e6ff;
+  --cream: #ffffff;
+  --ink: #0a1226;
+  --panel: #10254b;
+  --panel-alt: #15305e;
+  --panel-deep: #0b1d3e;
+  --well: #0a1f42;
+  --stand: #1c3c73;
+  --row: #19356a;
+  --line: #22427c;
+  --line-soft: #35609e;
+  --text: #cbddf2;
+  --text-bright: #eaf4ff;
+  --text-dim: #9fb8d6;
+  --footer: #061328;
+}
+
+/* The one picture a rule names: the sky behind the title. This one snows. */
+.hero {
+  background-image: url("/landing/yeti-sky.webp");
+}
+
+/* The wash over it, which is `--navy` at 62% and has to be written out
+   because a stylesheet cannot take an alpha of a hex token in CSS 2. */
+.hero-wash {
+  background: rgba(10, 28, 59, 0.66);
+}
+
+/*
+ * The leaderboard on the page, and Connect wallet in the header
+ * (amendment 8.4, Y1 milestone 3).
+ *
+ * **Here rather than in `landing.css`**, for the reason the board's script is
+ * its own module: Cosmic Jump's landing page has no board, so it carries none
+ * of this. The shapes and the spacing are the ones the rest of the page uses -
+ * the panel, the line, the rounded corner - written out because a table is
+ * the one thing the design never needed until now.
+ */
+
+.board-fallback {
+  margin: 0 0 8px;
+  color: var(--text-dim);
+}
+
+.board {
+  margin: 8px 0 36px;
+}
+
+.board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.board-tab {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-bright);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.board-tab:hover {
+  border-color: var(--line-soft);
+}
+
+/* The selected tab is the accent, filled: a reader has to be able to tell
+   which board they are looking at from across the room. */
+.board-tab[aria-selected="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.board-status {
+  margin: 0 0 12px;
+  color: var(--text-dim);
+}
+
+.board-panel {
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 8px 4px;
+  overflow-x: auto;
+}
+
+.board-panel:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-caption {
+  padding: 10px 10px 14px;
+  color: var(--text-dim);
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.board-table th,
+.board-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.board-table thead th {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.board-table tbody tr:last-child th,
+.board-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.board-table tbody tr:nth-child(odd) {
+  background: var(--row);
+}
+
+/* A summit is the rarest thing on the board, so it is the one row that is
+   marked - with the accent down its edge, not with a word nobody can read. */
+.board-table tbody tr.is-summit th {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.board-rank {
+  width: 3.5rem;
+  color: var(--text-dim);
+}
+
+.board-who a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.board-who a:hover {
+  text-decoration: underline;
+}
+
+/* A shortened address is not a name, and is not dressed as one. */
+.board-who a.is-address {
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.board-height {
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.board-time,
+.board-when {
+  color: var(--text-dim);
+}
+
+.board-note {
+  margin: 0;
+  padding: 18px 10px 22px;
+  color: var(--text-dim);
+}
+
+/*
+ * Connect wallet in the header.
+ *
+ * `position: relative`, because the list of wallets and the one line of
+ * status hang **below** the button rather than in the navigation: the nav is
+ * a row, and a wallet extension's name is as long as it likes.
+ */
+.nav-wallet {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-connect {
+  font-size: 0.92rem;
+  padding: 10px 16px;
+}
+
+.nav-profile {
+  font-weight: 700;
+}
+
+.nav-wallet .wallet-choices,
+.nav-wallet .wallet-status {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  min-width: 220px;
+  max-width: min(320px, 86vw);
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  color: var(--text-bright);
+  text-align: left;
+}
+
+.nav-wallet .wallet-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-wallet .wallet-choice {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  color: var(--text-bright);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-wallet .wallet-choice:hover {
+  border-color: var(--gold);
+}
+
+.nav-wallet .wallet-linked {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-wallet .wallet-address {
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.9rem;
+  color: var(--text-bright);
+}
+
+.nav-wallet .link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/*
+ * `hidden` has to win over the `display` above it.
+ *
+ * The attribute is only a `display: none` in the browser's own stylesheet, so
+ * any rule here that sets `display` beats it - and the block the server has
+ * hidden would show anyway. Every hidable part of the header says so
+ * explicitly, which is what keeps "hidden on a server with no wallet routes"
+ * true rather than nearly true.
+ */
+.nav-wallet[hidden],
+.nav-wallet [hidden] {
+  display: none;
+}
+
+/* The phone (`landing.css` collapses the navigation at the same width). */
+@media (max-width: 760px) {
+  .board-panel {
+    padding: 4px;
+  }
+
+  .board-table th,
+  .board-table td {
+    padding: 10px 6px;
+  }
+
+  /* Four columns on a 390 px screen is a scrolling table; the date is the
+     one a reader can do without, so it goes rather than the heights. */
+  .board-when {
+    display: none;
+  }
+
+  .nav-wallet .wallet-choices,
+  .nav-wallet .wallet-status {
+    right: auto;
+    left: 0;
+  }
+}
+
+/*
+ * The public profile page (amendment 8.5), which shares this stylesheet and
+ * the landing page's header rather than having a look of its own.
+ */
+
+.profile-main {
+  padding: 48px 0 72px;
+}
+
+.profile-name {
+  margin: 4px 0 6px;
+  font-family: var(--display, inherit);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  color: var(--text-bright);
+  overflow-wrap: anywhere;
+}
+
+/* The name is for recognising; the address is for being sure (§8.5). */
+.profile-address {
+  margin: 0 0 18px;
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.profile-status {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+}
+
+.profile-band {
+  margin: 34px 0 0;
+}
+
+.profile-band .heading {
+  margin-bottom: 14px;
+}
+
+.profile-count {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-bright);
+}
+
+.profile-progress-line {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+}
+
+.profile-bar {
+  display: block;
+  height: 10px;
+  max-width: 420px;
+  border-radius: 999px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.profile-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+}
+
+.profile-none {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+/*
+ * The trophy cabinet.
+ *
+ * A grid of whatever the server sent, in the order it sent it: the page holds
+ * no list of badges, which is what keeps a slot that has not been earned out
+ * of the markup rather than hidden in it (§8.7.1).
+ */
+.trophies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  /* Cards of a badge's own size, left to right: one trophy stretched across
+     a desktop would be a card the width of the page. */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
+  justify-content: start;
+}
+
+.trophy {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.trophy h3 {
+  margin: 10px 0 4px;
+}
+
+.trophy-art {
+  width: 120px;
+  height: 120px;
+}
+
+/* A locked slot is dimmed, and says so in words as well as in colour. */
+.trophy.is-locked .trophy-art {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.trophy-state {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.trophy.is-earned .trophy-state {
+  color: var(--gold);
+}
+
+.trophy-how {
+  margin: 0;
+  color: var(--text);
+}
+
+.trophy-progress {
+  margin: 14px 0 8px;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.trophy .profile-bar {
+  margin: 0 auto;
+}
+
+.trophy-mint {
+  margin-top: 16px;
+}
+
+.trophy-mint[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The server's line about a slot: earned, minted, or being verified. */
+.trophy-mint-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* What happened when the player pressed Mint. Never a verdict. */
+.trophy-mint-status {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--ice-bright, #cfe9ff);
+}
+
+.trophy-mint-status a {
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .profile-main {
+    padding: 28px 0 56px;
+  }
+}
+
+/*
+ * The Testnet notice (the owner's answer to open question 16, 30 November
+ * 2026).
+ *
+ * Quiet rather than a warning banner: it is a fact about where the badges
+ * live, not a problem, and a page that shouts it would read as a disclaimer
+ * on a game nobody has complained about.
+ */
+.testnet-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(111, 211, 255, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

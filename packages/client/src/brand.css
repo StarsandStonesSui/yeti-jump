@@ -1,0 +1,88 @@
+/*
+ * The brand, as CSS (Phase 3J, decisions B and the ground rule on fonts).
+ *
+ * Two things live here and nowhere else: the colours, as named tokens, and
+ * the two self-hosted faces. Every stylesheet in the new look - the landing
+ * page and the game's screens - reads its colours from these names, so a
+ * shade is changed in one place.
+ *
+ * The colours are the same values as `BRAND` in `tools/assets/src/brand.ts`,
+ * which is what the logos and the icons are drawn with. A stylesheet cannot
+ * import TypeScript, so the two are kept honest by a test
+ * (`tools/assets/test/brand.test.ts`) that fails if they ever disagree.
+ *
+ * **The fonts are served from here, not from Google** (ground rule 5). Both
+ * are under the SIL Open Font Licence, and both licences sit beside the files
+ * in `public/fonts`. A font loaded from a third party reports every reader of
+ * the page to that third party, which a game with an invite-only play-test
+ * has no business doing.
+ */
+
+@font-face {
+  font-family: "Lilita One";
+  font-style: normal;
+  font-weight: 400;
+  /* `swap`: the text shows in the fallback face at once and is replaced when
+     the file lands. A heading nobody can read is worse than one in the wrong
+     face, and the logo itself is an outline that needs no font at all. */
+  font-display: swap;
+  src: url("/fonts/lilita-one-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  /* One variable file covers every weight the pages use. */
+  font-weight: 400 1000;
+  font-display: swap;
+  src: url("/fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+:root {
+  /* The page and the night sky. */
+  --navy: #0d1230;
+  /* Platforms, buttons, every accent. */
+  --gold: #ffc24b;
+  /* A link or a button under the pointer. */
+  --gold-bright: #ffd87f;
+  /* Letters, and anything that has to read as paper. */
+  --cream: #fff3da;
+  /* Outlines and shadows. Never a background for body text. */
+  --ink: #141026;
+  /* A card on the page. */
+  --panel: #161d45;
+  /* A card inside a shaded section. */
+  --panel-alt: #1b2354;
+  /* A shaded section between two plain ones. */
+  --panel-deep: #121839;
+  /* The pane a logo is shown on, and the well behind character art. */
+  --well: #10173a;
+  /* Behind a character's picture on its card. */
+  --stand: #222c66;
+  /* A row waiting to become a link. */
+  --row: #1f2860;
+  /* A hairline between sections. */
+  --line: #263063;
+  /* A visible border inside a dark panel. */
+  --line-soft: #3a4480;
+  /* Body text on navy. */
+  --text: #c9cce6;
+  /* Body text that has to carry a paragraph on a picture. */
+  --text-bright: #e9e6f5;
+  /* A label, a caption, the small print. */
+  --text-dim: #a9afd3;
+  /* The footer, a shade below the page. */
+  --footer: #0a0e26;
+
+  /* The two faces, named once so no stylesheet spells a fallback twice. */
+  --display: "Lilita One", "Arial Black", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: dark;
+}

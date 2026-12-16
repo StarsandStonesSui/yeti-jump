@@ -1,0 +1,58 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Local verifier database, including its write-ahead log.
+data/
+
+# Playwright output.
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+artifacts/
+
+# Asset pipeline cache: rebuilt from assets/raw on demand.
+tools/assets/.cache/
+
+# The browser suite's helper module, built for a run against the production build.
+dist-test/
+
+# The server's own Sui Testnet key (Phase 4A, ground rule 3). Never committed:
+# only its public address is recorded, in docs/phase4-build-brief.md.
+.sui-server-key
+
+# The admin replay viewer's bundle (amendment 8.6.5), built on demand and
+# served only behind the admin code. Never part of the published client.
+dist-admin/
+
+# Y2's two new keys (amendment 8 §8.8.14, Y2 ground rule 5). Never committed:
+# only their public halves are recorded, in docs/phase4-build-brief.md.
+#
+#  .yeti-badge-key     the eligibility-signing key, which signs the short note
+#                      saying a wallet may mint. Also a host secret on Fly.io.
+#  .sui-publisher-key  the Testnet publisher key, which publishes the badge
+#                      package and holds the Testnet UpgradeCap, Publisher,
+#                      AdminCap, both DisplayCaps and both Walrus Blob objects.
+#                      Testnet only, and thrown away at Y3.
+#  .yeti-test-key      a Testnet test wallet of this session's own, used to
+#                      prove the mints (Y2 ground rule 6). Nobody's but mine.
+.yeti-badge-key
+.sui-publisher-key
+.yeti-test-key
+# Y3 (amendment 8 §8.9.6): the Mainnet eligibility key. Signs notes only, owns
+# nothing on-chain. Its secret lives here and as a Fly secret, nowhere else.
+.yeti-badge-key-mainnet
+
+# The Move package's build output, rebuilt by `sui move build` on demand.
+packages/badges/build/
+
+# The owner's scratch folder for converting sounds. Never committed.
+sound-inbox/
+
+# The signing page's build, made fresh by `pnpm badges:sign` each time.
+tools/badges/signer/dist/
+
+# The signing page Testnet rehearsal record (Mainnet's is kept in git).
+tools/badges/rehearsal-testnet.json

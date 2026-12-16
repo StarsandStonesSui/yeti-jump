@@ -1,0 +1,45 @@
+{
+  "scale": 2,
+  "enemies": [
+    {
+      "id": "pug",
+      "frames": {
+        "defeated": "pug/defeated.webp",
+        "hit": "pug/hit.webp",
+        "idle": "pug/idle.webp",
+        "yawn": "pug/yawn.webp"
+      }
+    },
+    {
+      "id": "pug_helmet",
+      "frames": {
+        "defeated": "pug_helmet/defeated.webp",
+        "hit": "pug_helmet/hit.webp",
+        "idle": "pug_helmet/idle.webp",
+        "knocked": "pug_helmet/knocked.webp",
+        "yawn": "pug_helmet/yawn.webp"
+      }
+    },
+    {
+      "id": "robot",
+      "frames": {
+        "destroyed": "robot/destroyed.webp",
+        "hit": "robot/hit.webp",
+        "idle": "robot/idle.webp",
+        "punch": "robot/punch.webp",
+        "windup": "robot/windup.webp"
+      }
+    },
+    {
+      "id": "squid",
+      "frames": {
+        "destroyed": "squid/destroyed.webp",
+        "extended": "squid/extended.webp",
+        "hit": "squid/hit.webp",
+        "idle": "squid/idle.webp",
+        "reach": "squid/reach.webp",
+        "tentacle": "squid/tentacle.webp"
+      }
+    }
+  ]
+}

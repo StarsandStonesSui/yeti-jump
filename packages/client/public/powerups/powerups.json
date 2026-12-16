@@ -1,0 +1,47 @@
+{
+  "scale": 2,
+  "powerups": [
+    {
+      "id": "bubble",
+      "frames": {
+        "icon": "bubble/icon.webp",
+        "pickup": "bubble/pickup.webp",
+        "pop_1": "bubble/pop_1.webp",
+        "pop_2": "bubble/pop_2.webp",
+        "shield": "bubble/shield.webp"
+      }
+    },
+    {
+      "id": "halo",
+      "frames": {
+        "icon": "halo/icon.webp",
+        "pickup": "halo/pickup.webp",
+        "rescue_down": "halo/rescue_down.webp",
+        "rescue_up": "halo/rescue_up.webp",
+        "worn": "halo/worn.webp"
+      }
+    },
+    {
+      "id": "rocket",
+      "frames": {
+        "flame_1": "rocket/flame_1.webp",
+        "flame_2": "rocket/flame_2.webp",
+        "flame_3": "rocket/flame_3.webp",
+        "icon": "rocket/icon.webp",
+        "pickup": "rocket/pickup.webp",
+        "smoke": "rocket/smoke.webp",
+        "worn": "rocket/worn.webp"
+      }
+    },
+    {
+      "id": "spring_shoes",
+      "frames": {
+        "icon": "spring_shoes/icon.webp",
+        "pickup": "spring_shoes/pickup.webp",
+        "pickup_glint": "spring_shoes/pickup_glint.webp",
+        "worn": "spring_shoes/worn.webp",
+        "worn_squash": "spring_shoes/worn_squash.webp"
+      }
+    }
+  ]
+}

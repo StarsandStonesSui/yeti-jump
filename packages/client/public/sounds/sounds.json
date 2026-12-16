@@ -1,0 +1,23 @@
+{
+  "format": ".m4a",
+  "sounds": {
+    "bubble_collect": "bubble_collect.m4a",
+    "fall": "fall.m4a",
+    "halo_collect": "halo_collect.m4a",
+    "halo_rescue": "halo_rescue.m4a",
+    "halo_revive": "halo_revive.m4a",
+    "hit": "hit.m4a",
+    "jump": "jump.m4a",
+    "ninja_stars_throw": "ninja_stars_throw.m4a",
+    "platform_break": "platform_break.m4a",
+    "platform_vanish": "platform_vanish.m4a",
+    "pug_helmet_defeat": "pug_helmet_defeat.m4a",
+    "ray_gun_fire": "ray_gun_fire.m4a",
+    "rocket_burn": "rocket_burn.m4a",
+    "rocket_end": "rocket_end.m4a",
+    "run_over": "run_over.m4a",
+    "solid_bonk": "solid_bonk.m4a",
+    "spring": "spring.m4a",
+    "spring_shoes_bounce": "spring_shoes_bounce.m4a"
+  }
+}

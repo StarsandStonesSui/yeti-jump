@@ -1,0 +1,47 @@
+{
+  "band": 7,
+  "name": "Blizzard",
+  "fallbackBase": "#1C2733",
+  "accent": "#F2F6FA",
+  "platformSet": "storm",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "e11cd0712026/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "e11cd0712026/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "e11cd0712026/prop_radio_mast.webp",
+      "metres": 3620,
+      "x": 300,
+      "width": 80,
+      "height": 211
+    },
+    {
+      "src": "e11cd0712026/prop_lantern.webp",
+      "metres": 3790,
+      "x": 30,
+      "width": 70,
+      "height": 165
+    },
+    {
+      "src": "e11cd0712026/prop_prayer_flags.webp",
+      "metres": 3930,
+      "x": 270,
+      "width": 140,
+      "height": 86
+    }
+  ]
+}

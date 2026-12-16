@@ -1,0 +1,36 @@
+{
+  "name": "@cosmic-jump/verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@cosmic-jump/bands": "workspace:*",
+    "@cosmic-jump/core": "workspace:*",
+    "@cosmic-jump/shared": "workspace:*",
+    "@mysten/sui": "^3.0.1",
+    "better-sqlite3": "^12.11.1",
+    "fastify": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12"
+  },
+  "exports": {
+    "./column": "./src/column.ts",
+    "./keys": "./src/keys.ts",
+    "./record": "./src/record.ts",
+    "./eligibility": "./src/eligibility.ts",
+    "./badges": "./src/badges.ts",
+    "./badgeChain": "./src/badgeChain.ts",
+    "./db": "./src/db.ts",
+    "./mints": "./src/mints.ts",
+    "./runs": "./src/runs.ts",
+    "./server": "./src/server.ts",
+    "./service": "./src/service.ts",
+    "./visibility": "./src/visibility.ts",
+    "./wallet": "./src/wallet.ts"
+  }
+}

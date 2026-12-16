@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0D1230" />
+    <title>Cosmic Jump</title>
+    <!--
+      The two faces, served from this site (Phase 3J, ground rule 5). They
+      used to be Saira, loaded from Google, which told Google about every
+      player of a private play-test; they are now Lilita One and Nunito,
+      under the SIL Open Font Licence, out of `public/fonts`. The display
+      face is preloaded because the screens' headings are set in it.
+    -->
+    <link
+      rel="preload"
+      href="/fonts/lilita-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!--
+      Add to home screen (Phase 3H, decision I). The manifest is what lets a
+      phone save the game and open it without browser furniture; the two Apple
+      meta tags are what iOS reads instead of the manifest's display mode, and
+      the touch icon is what it puts on the home screen.
+    -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cosmic Jump" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-32.png" sizes="32x32" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-controls="off" data-screen="attract" data-gate="off">
+    <main id="stage">
+      <h1 class="visually-hidden">Cosmic Jump</h1>
+
+      <!--
+        The band's sky, out to the screen edges (the desktop panels brief,
+        item 1).
+
+        **One pane per margin, and nothing behind the column.** A single
+        full-bleed element reads better in a stylesheet and costs a great deal
+        more: the column repaints sixty times a second, and a background image
+        underneath it is repainted with it. Measured in WebKit, the game ran at
+        29 fps with the sky behind the column and at 42 with it only at the
+        sides, which is what it ran at with no panels at all.
+
+        Two layers in each pane so that entering a band can cross-fade from one
+        sky to the next. All four are filled by `side/sky.ts` from a layer the
+        renderer is already drawing, blurred once by being tiny, so nothing new
+        is fetched and nothing is blurred per frame. Empty in the markup: a
+        client that never runs the script shows the void it always showed.
+      -->
+      <div id="sky" aria-hidden="true">
+        <div class="sky-pane" data-side="left">
+          <div class="sky-layer" data-slot="a" data-shown="off"></div>
+          <div class="sky-layer" data-slot="b" data-shown="off"></div>
+        </div>
+        <div class="sky-pane" data-side="right">
+          <div class="sky-layer" data-slot="a" data-shown="off"></div>
+          <div class="sky-layer" data-slot="b" data-shown="off"></div>
+        </div>
+        <!-- And the band below the column, which is where the weapon-ready
+             icon sits. Also beside the canvas rather than behind it. -->
+        <div class="sky-pane" data-side="foot">
+          <div class="sky-layer" data-slot="a" data-shown="off"></div>
+          <div class="sky-layer" data-slot="b" data-shown="off"></div>
+        </div>
+      </div>
+
+      <!--
+        `tabindex="-1"` so the page can hand focus back to the game (prompt
+        M1, milestone 3): after a volume slider has been used mid-climb, focus
+        returns here, and the next arrow key steers instead of moving the
+        slider. Negative, so it is not a tab stop and the tab order is
+        unchanged; `#view:focus` draws no ring, because this is never
+        somewhere a player chose to be.
+      -->
+      <canvas id="view" tabindex="-1"></canvas>
+
+      <!--
+        The two side panels (the desktop panels brief).
+
+        Shown only on a wide desktop screen with a mouse, and only while there
+        is a climb to be beside: the climb screen, the tap-to-begin screen and
+        the game-over screen. On a phone, a tablet or a narrow window they are
+        not displayed at all, so those look exactly as they did.
+
+        Both are empty here and filled by `side/panels.ts`, for the reason the
+        leaderboard and the character list are: their contents arrive over the
+        network or out of this device's storage, and a band name written into
+        the page would be a band name in the bundle (amendment 4.2.2).
+      -->
+      <aside class="side" id="side-left" aria-labelledby="side-left-title">
+        <h2 class="side-title" id="side-left-title">Your climb</h2>
+        <div class="tracker" id="tracker"></div>
+        <div class="side-stats" id="side-stats"></div>
+        <p class="side-hint" id="side-hint" hidden></p>
+        <div class="side-extra" id="side-extra" hidden></div>
+      </aside>
+
+      <aside class="side" id="side-right" aria-labelledby="side-right-title">
+        <h2 class="side-title" id="side-right-title">Everyone else</h2>
+        <div class="side-board" id="side-board"></div>
+        <!--
+          The recent-highlights feed, in the room the brief reserved for it.
+          Empty in the markup and empty on the page until somebody has climbed:
+          a placeholder row would be a made-up climb on a page whose whole
+          point is verified ones.
+        -->
+        <div class="side-highlights" id="side-highlights"></div>
+      </aside>
+
+      <!--
+        The in-game guide (prompt G1, milestone 2).
+
+        Two tabs in the bottom right, each opening a panel upwards over the
+        right-hand margin. On a wide desktop screen that margin is where
+        "Everyone else" is, so a panel covers the panel and never the column;
+        on a phone there is no margin and the same panel opens over the column
+        as a sheet - and there it is **not** shown during a climb at all, only
+        on the start, tap-to-begin and result screens.
+
+        Both are empty here and written by `side/guide.ts`, which reads every
+        duration it prints out of the core's own constants. The titles are in
+        the markup so that a client with no script still has a heading for the
+        `aria-labelledby`; `guide.ts` replaces the power-ups one with
+        whatever the edition calls its kit.
+      -->
+      <div class="guide" id="guide">
+        <section class="guide-panel" id="guide-kit" aria-labelledby="guide-kit-title" hidden>
+          <h2 class="guide-plaque"><span class="guide-plaque-words" id="guide-kit-title">Power-ups</span></h2>
+          <button class="guide-close" type="button" id="guide-kit-close" aria-label="Close power-ups">
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+              <path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </button>
+          <!-- Focusable because it scrolls: a region a mouse can scroll and a
+               keyboard cannot is an axe violation and, more to the point, a
+               panel somebody cannot read the bottom of. -->
+          <div class="guide-body" tabindex="0"></div>
+          <span class="guide-point" aria-hidden="true"></span>
+        </section>
+        <section class="guide-panel" id="guide-rules" aria-labelledby="guide-rules-title" hidden>
+          <h2 class="guide-plaque"><span class="guide-plaque-words" id="guide-rules-title">How to play</span></h2>
+          <button class="guide-close" type="button" id="guide-rules-close" aria-label="Close how to play">
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+              <path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </button>
+          <!-- Focusable because it scrolls: a region a mouse can scroll and a
+               keyboard cannot is an axe violation and, more to the point, a
+               panel somebody cannot read the bottom of. -->
+          <div class="guide-body" tabindex="0"></div>
+          <span class="guide-point" aria-hidden="true"></span>
+        </section>
+        <div class="guide-tabs">
+          <button class="guide-tab" type="button" id="guide-kit-tab" aria-expanded="false" aria-controls="guide-kit">
+            <span class="tab-words">Power-ups</span>
+            <svg class="tab-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+              <path d="M2 8 L6 4 L10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="guide-tab" type="button" id="guide-rules-tab" aria-expanded="false" aria-controls="guide-rules">
+            <span class="tab-words">How to play</span>
+            <svg class="tab-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+              <path d="M2 8 L6 4 L10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="controls" data-glass="on" aria-hidden="false">
+        <button class="control" id="steer-left" type="button" aria-label="Steer left">
+          <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+            <path
+              d="M16.5 4.5 L7.5 13 L16.5 21.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button class="control" id="steer-right" type="button" aria-label="Steer right">
+          <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+            <path
+              d="M9.5 4.5 L18.5 13 L9.5 21.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <!-- Fire, centred between the two steering buttons (amendment 4.7.2).
+             The sweep inside it shows how ready the weapon is; it animates
+             transform and opacity only, per spec 7.6. -->
+        <button class="control" id="fire" type="button" aria-label="Fire">
+          <span class="control-sweep" aria-hidden="true"></span>
+          <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+            <path
+              d="M13 3.5 L16.2 10.2 L23 11 L18 15.9 L19.3 22.6 L13 19.3 L6.7 22.6 L8 15.9 L3 11 L9.8 10.2 Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!--
+        The weapon-ready icon (amendment 4 v1.6, decision E). The icon of the
+        weapon pressing fire would use now: 40% opacity while it cannot fire,
+        full the moment it can, with a short pulse as it becomes ready. It
+        overlays the centre fire control when the on-screen controls show and
+        sits in the same place - the bottom centre, below the world - with
+        keyboard play, so it never covers the play area. Not interactive: the
+        press underneath it reaches the fire button.
+      -->
+      <canvas id="weapon-ready" width="40" height="40" aria-hidden="true"></canvas>
+
+      <!--
+        The speaker button (Phase 3G, decision E; prompt M1, milestone 3).
+        One button in two places - the climb screen and the start screen - at
+        the top right, where it is clear of the altitude readout and of every
+        control.
+
+        It used to mute on its own. Since prompt M1 it **opens the volume
+        panel below it**, and mute is the first control in there, so a player
+        can change the volume during a climb and not only before one. It is
+        therefore no longer a toggle: `aria-expanded` and `aria-controls`
+        rather than `aria-pressed`, both written by `volume.ts`. The
+        crossed-out speaker still shows a muted game, from `data-muted`.
+      -->
+      <button id="sound" type="button" aria-label="Volume and mute settings">
+        <svg class="sound-on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M4 9.5 L8 9.5 L13 5 L13 19 L8 14.5 L4 14.5 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16.5 8.6 C18.2 10.4 18.2 13.6 16.5 15.4 M19 6 C21.8 9 21.8 15 19 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg class="sound-off" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M4 9.5 L8 9.5 L13 5 L13 19 L8 14.5 L4 14.5 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16.5 9 L21 15 M21 9 L16.5 15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <!--
+        The volume panel (prompt M1, milestone 3).
+
+        Beside the speaker button that opens it, in the top corner, which is
+        the one part of the stage no control reaches: the arrows and the fire
+        button are anchored to the bottom. It is on every screen, phones
+        included, and the game does not pause while it is open.
+
+        Three real controls with visible labels - a toggle and two ranges -
+        because that is what a screen reader and a keyboard both already know
+        how to drive. The sliders here and the two on the start screen are
+        bound to the same two values by `volume.ts`, so they cannot disagree.
+      -->
+      <div id="volume-panel" role="group" aria-label="Volume" hidden>
+        <button id="volume-mute" type="button" aria-pressed="false">Mute</button>
+        <p class="vol-row">
+          <label for="volume-music">Music</label>
+          <input id="volume-music" type="range" min="0" max="100" step="5" value="50" />
+        </p>
+        <p class="vol-row">
+          <label for="volume-effects">Sound effects</label>
+          <input id="volume-effects" type="range" min="0" max="100" step="5" value="70" />
+        </p>
+      </div>
+
+      <div id="buffering" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Waiting for the next stretch of the climb</span>
+      </div>
+
+      <div id="replay-banner" hidden>
+        <span>Watching a climb</span>
+        <button type="button" id="replay-exit">Exit</button>
+      </div>
+
+      <!--
+        The invite code (Phase 3H, decision D). Asked for once per device and
+        remembered, so a friend who has the link and the code types it in the
+        first time and never again. It sits outside #screens and over
+        everything, because until it is answered there is no game to show: the
+        server will not open a run or hand over a leaderboard without it.
+      -->
+      <section class="panel" id="invite">
+        <img class="wordmark" src="/brand/logo-bounce.svg" alt="" width="285" height="213" />
+        <p class="lede">This is a private play-test. Enter the code you were given.</p>
+        <form id="invite-form">
+          <p class="field">
+            <label for="invite-code">Invite code</label>
+            <input
+              id="invite-code"
+              name="invite-code"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="go"
+              required
+            />
+          </p>
+          <p class="status" id="invite-status" role="status"></p>
+          <button class="primary" id="invite-go" type="submit">Let me in</button>
+        </form>
+      </section>
+
+      <div id="screens">
+        <section class="panel" id="attract">
+          <img class="wordmark" src="/brand/logo-bounce.svg" alt="" width="285" height="213" />
+          <p class="lede">Every climb is its own column. Go as high as you can.</p>
+          <!--
+            The climb (amendment 5). The first climb is the game as it was; the
+            Cinder Dominion's climb has the Rising Flame behind you. Each has
+            its own leaderboard, and the board below follows this choice.
+          -->
+          <div class="climbs" id="climb-list" role="radiogroup" aria-label="Choose a climb">
+            <button type="button" class="climb" role="radio" data-mode="0" aria-checked="true">
+              <span class="climb-name">The First Climb</span>
+              <span class="climb-note">The original column</span>
+            </button>
+            <button type="button" class="climb cinder" role="radio" data-mode="1" aria-checked="false">
+              <span class="climb-name">Cinder Dominion</span>
+              <span class="climb-note">The fire rises behind you</span>
+            </button>
+          </div>
+          <p class="status" id="attract-status" hidden></p>
+          <div class="board-tabs" role="tablist" aria-label="Leaderboard">
+            <button type="button" role="tab" id="attract-tab-daily" data-board="daily" aria-selected="true">Today</button>
+            <button type="button" role="tab" id="attract-tab-monthly" data-board="monthly" aria-selected="false">This month</button>
+            <!--
+              Yeti Jump only (amendment 8.2.2): its three windows are all
+              best-run boards, and the all-time one is the board that is never
+              empty. Cosmic Jump has no all-time board, so the page hides this
+              where the section does not have one.
+            -->
+            <button type="button" role="tab" id="attract-tab-alltime" data-board="alltime" aria-selected="false" hidden>All time</button>
+          </div>
+          <div class="board" id="attract-board"></div>
+          <!--
+            The nickname editor (Phase 3H, decision H), so friends appear by
+            name on the leaderboard instead of as "Climber 4213". Sixteen
+            characters, letters, digits, spaces, hyphens and underscores -
+            the same shape the server's NICKNAME_PATTERN accepts, so the
+            field cannot produce a name a submission would be refused for.
+          -->
+          <!--
+            Hidden in Yeti Jump (amendment 8, open question 9): there the
+            wallet is the identity, the board shows its SuiNS name or its
+            shortened address, and a typed name would let two wallets claim
+            one. Cosmic Jump keeps it: its boards are keyed on the player
+            token, and a name is how friends recognise each other there.
+          -->
+          <div id="nickname-block">
+            <p class="field">
+              <label for="nickname">Your name on the leaderboard</label>
+              <input
+                id="nickname"
+                name="nickname"
+                type="text"
+                maxlength="16"
+                autocomplete="nickname"
+                spellcheck="false"
+                aria-describedby="nickname-status"
+              />
+            </p>
+            <p class="status" id="nickname-status" role="status"></p>
+          </div>
+          <div class="characters" id="characters" hidden>
+            <h2 class="characters-title" id="characters-title">Character</h2>
+            <div
+              class="character-list"
+              id="character-list"
+              role="radiogroup"
+              aria-labelledby="characters-title"
+            ></div>
+          </div>
+          <button class="primary" id="attract-go" type="button">Start climbing</button>
+          <!--
+            Why Start climbing is disabled, in Yeti Jump only (amendment
+            8.1.5). Hidden here and shown by the page when this section needs
+            a wallet and this device has not signed one in: a disabled button
+            with a reason is information, where a missing button is a mystery.
+            It is its own line rather than the controls hint below, which says
+            which keys to press and is rewritten whenever the input mode
+            changes.
+          -->
+          <p class="status" id="climb-gate" role="status" hidden></p>
+          <!--
+            The volume settings (Phase 3G, decision E; prompt M1, milestone
+            3), remembered per device like the mute.
+
+            One slider became two when the music arrived, because one number
+            cannot set the balance between a soundtrack and a jump. They are
+            the same two values the panel by the speaker button sets - bound
+            together by `volume.ts` - so a player can set them here before a
+            climb or up there during one, and the two always agree.
+
+            `#volume` keeps its name: it was the only volume, it is now the
+            effects level, and a device that has already set one keeps it.
+          -->
+          <p class="setting">
+            <label for="volume-music-start">Music</label>
+            <input id="volume-music-start" type="range" min="0" max="100" step="5" value="50" />
+          </p>
+          <p class="setting">
+            <label for="volume">Sound effects</label>
+            <input id="volume" type="range" min="0" max="100" step="5" value="70" />
+          </p>
+          <!--
+            Connecting a Sui wallet (amendment 7.1), optional in every sense.
+            Hidden outright unless the server has the wallet routes, so a
+            server built before Phase 4 shows a start screen with nothing new
+            on it. Below the settings rather than beside Start climbing,
+            because it is a thing about this device and not a thing to do
+            before playing - connecting changes nothing about the climb.
+          -->
+          <div class="wallet" id="wallet" hidden>
+            <button class="secondary" id="wallet-connect" type="button">Connect wallet</button>
+            <div class="wallet-choices" id="wallet-choices" role="group" aria-label="Choose a wallet" hidden></div>
+            <p class="wallet-linked" id="wallet-linked" hidden>
+              <span class="wallet-address" id="wallet-address"></span>
+              <button class="link" id="wallet-disconnect" type="button">Disconnect</button>
+            </p>
+            <p class="status" id="wallet-status" role="status" hidden></p>
+          </div>
+          <p class="hint" id="attract-hint">Arrow keys or A and D to steer.</p>
+          <!--
+            Back to the landing page. An anchor rather than a button, because
+            it is navigation: it works with no JavaScript, it can be opened in
+            a new tab, and a screen reader calls it a link. The href is set
+            per edition in `dress()`, so the hackathon section goes back to
+            /yeti rather than to Cosmic Jump's front page.
+          -->
+          <p class="home">
+            <a class="link" id="home-link" href="/">Back to the website</a>
+          </p>
+        </section>
+
+        <section class="panel bare" id="ready">
+          <p class="big">Tap to begin</p>
+          <p class="hint">Steer left and right. You bounce automatically.</p>
+        </section>
+
+        <section class="panel" id="result">
+          <p class="figure">
+            <span id="result-crown" class="crown-slot" hidden></span>
+            <span id="result-metres">0</span><span class="unit">m</span>
+          </p>
+          <p class="time" id="result-time">00:00.00</p>
+          <p class="status" id="result-status">Not submitted</p>
+          <!--
+            The congratulations panel (amendment 8.7.4), and it is deliberately
+            EMPTY.
+
+            Every word of it, and its picture, are fetched from the server when
+            a summit has been verified, because a line of copy sitting here -
+            or a file name, or an image - would announce what it says to
+            anybody who downloaded this page, which is the whole of what the
+            owner asked to be kept quiet (§8.7.1). The box is the box; the
+            server fills it, and only for the wallet that earned it.
+          -->
+          <section class="summit-panel" id="summit-panel" aria-live="polite" hidden></section>
+          <!--
+            Another empty box, for the run that earns the Yeti Climber badge
+            (Y2 milestone 5). The badge's name and the words come from the
+            server, like the panel above: this page holds no list of badges.
+          -->
+          <section class="climber-earned" id="climber-earned" aria-live="polite" hidden></section>
+          <div class="board-tabs" role="tablist" aria-label="Leaderboard">
+            <button type="button" role="tab" id="result-tab-daily" data-board="daily" aria-selected="true">Today</button>
+            <button type="button" role="tab" id="result-tab-monthly" data-board="monthly" aria-selected="false">This month</button>
+            <!--
+              Yeti Jump only (amendment 8.2.2): its three windows are all
+              best-run boards, and the all-time one is the board that is never
+              empty. Cosmic Jump has no all-time board, so the page hides this
+              where the section does not have one.
+            -->
+            <button type="button" role="tab" id="result-tab-alltime" data-board="alltime" aria-selected="false" hidden>All time</button>
+          </div>
+          <div class="board" id="result-board"></div>
+          <!--
+            Feedback on the climb just played (Phase 3H, decision F).
+            Optional, five hundred characters, and hidden until there is a
+            stored run to attach it to - a run the server never accepted has
+            nothing for the owner to read it against. It is above the buttons
+            because it is about what just happened; Climb again is what you
+            press when you are done with it.
+          -->
+          <div class="feedback" id="feedback" hidden>
+            <label class="feedback-label" for="feedback-text">
+              Anything to say about that climb?
+            </label>
+            <textarea
+              id="feedback-text"
+              name="feedback-text"
+              rows="2"
+              maxlength="500"
+              placeholder="Optional. The owner reads these."
+              aria-describedby="feedback-status"
+            ></textarea>
+            <div class="feedback-row">
+              <button class="secondary" id="feedback-send" type="button">Send</button>
+              <p class="status" id="feedback-status" role="status"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="result-again" type="button">Climb again</button>
+            <button class="secondary" id="result-watch" type="button">Watch it back</button>
+            <button class="secondary" id="result-back" type="button">Back</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

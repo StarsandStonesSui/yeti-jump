@@ -1,0 +1,3639 @@
+/*
+ * Cosmic Jump client styling (spec 7.5, 7.6).
+ *
+ * Everything here is matte except the two steering controls. The rock is the
+ * world; the glass is the instrument you look through at it. That reading only
+ * holds while the controls are the only glass in the design, so do not extend
+ * the treatment to any other surface.
+ *
+ * **Phase 3J, decision H: the screens are in the new look, the climb is not.**
+ * The start screen, the result screen and the leaderboard are now the landing
+ * page's navy, gold and cream, set in the landing page's two faces, with the
+ * same gold pill buttons and the same card shapes. Everything that belongs to
+ * the climb itself is deliberately untouched: the canvas, the altitude
+ * readout, the steering and fire controls and their glass, the weapon-ready
+ * icon, the buffering pill and the replay banner. They are the instrument,
+ * they were tuned against the world behind them, and ground rule 2 says the
+ * HUD is not restyled.
+ *
+ * Nothing about what is on a screen changed - every control, label, field and
+ * behaviour is where it was, with the id it had.
+ */
+
+@import "./brand.css";
+
+:root {
+  /*
+   * The crown's gold. Deliberately its own colour rather than a band's accent:
+   * the bundle may not carry the band table (amendment 4.2.2), and a
+   * stylesheet is part of the bundle.
+   */
+  --crown: #f5c25a;
+  --void: #0a0908;
+  --bit: #f2e9de;
+  --ledge: #171310;
+  --cut: #ffb000;
+  --fracture: #e03e2f;
+
+  /* Vertical space reserved for the on-screen controls, set by script. */
+  --reserve: 0px;
+
+  color-scheme: dark;
+}
+
+/*
+ * Which palette a rule belongs to, since there are now two.
+ *
+ * `--void`, `--bit`, `--cut`, `--crown` and `--fracture` above are **the
+ * climb's**: the world, the HUD, the controls. They are what the renderer
+ * draws with (`theme.ts`) and they do not move.
+ *
+ * `--navy`, `--gold`, `--cream`, `--ink` and the panel shades come from
+ * `brand.css` and are **the screens'**. Anything a player reads between
+ * climbs is in those.
+ */
+
+/*
+ * Yeti Jump's screens (amendment 6, decision D).
+ *
+ * `main.ts` sets `data-edition` from the address, and this is everything that
+ * follows from it: **the screens' palette, and nothing else**. The climb's
+ * own colours above - `--void`, `--bit`, `--cut`, `--crown`, `--fracture` -
+ * are deliberately absent, because the game is the same game. The world, the
+ * altitude readout, the steering and fire controls and the weapon-ready icon
+ * look identical in both sections, and ground rule 2 still says the HUD is
+ * not restyled.
+ *
+ * The same values as `landing/yeti.css` and as `YETI` in
+ * `tools/assets/src/brand.ts`, which is what the Yeti wordmarks are drawn
+ * with.
+ */
+body[data-edition="yeti"] {
+  --navy: #0a1c3b;
+  --gold: #6fd3ff;
+  --gold-bright: #a8e6ff;
+  --cream: #ffffff;
+  --ink: #0a1226;
+  --panel: #10254b;
+  --panel-alt: #15305e;
+  --panel-deep: #0b1d3e;
+  --well: #0a1f42;
+  --stand: #1c3c73;
+  --row: #19356a;
+  --line: #22427c;
+  --line-soft: #35609e;
+  --text: #cbddf2;
+  --text-bright: #eaf4ff;
+  --text-dim: #9fb8d6;
+  --footer: #061328;
+  /* The screen behind a panel, which `.panel` writes out because a
+     stylesheet cannot take an alpha of a hex token. `--navy` at 97%. */
+  --panel-wash: rgba(10, 28, 59, 0.97);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * The visible height, not the tallest the page could be (Phase 3H).
+ *
+ * A phone browser keeps a toolbar that slides away as you scroll, so there
+ * are two viewport heights: the large one, with the toolbar gone, and the
+ * small one you are actually looking at. `height: 100%` resolves against the
+ * large one, while `window.innerHeight` - which sizes the canvas - is the
+ * small one. On a desktop they are the same number and nothing shows; on a
+ * phone the difference is the height of the toolbar, and the steering and
+ * fire controls, which hang 20 px off the bottom of the stage, sit in
+ * precisely that gap. The owner opened the game on a phone and had nothing
+ * to steer with.
+ *
+ * `dvh` is the unit for "what is visible now", and it shrinks and grows with
+ * the toolbar. The `100%` before it is the fallback for a browser too old to
+ * know it.
+ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--body);
+  font-weight: 400;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  /* The visible height, as above: everything anchored to the bottom of the
+     stage - the controls, the weapon-ready icon, the replay banner - is only
+     where it should be if this tracks the toolbar. */
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#view {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/*
+ * No ring on the world (prompt M1, milestone 3).
+ *
+ * The canvas is focusable so that focus can be handed back to the game after
+ * a volume slider has been used mid-climb. Nobody ever tabs to it, so a ring
+ * around the whole column would only ever be a surprise.
+ */
+#view:focus,
+#view:focus-visible {
+  outline: none;
+}
+
+/* ------------------------------------------------- the weapon-ready icon */
+
+/*
+ * The icon of the weapon pressing fire would use now (amendment 4 v1.6,
+ * decision E).
+ *
+ * One element in two places, because it is the same readout either way: with
+ * the on-screen controls showing it sits in the middle of the centre fire
+ * control, where the thumb already is, and with keyboard play it sits in the
+ * same place at the bottom centre - inside the band `--reserve` keeps clear
+ * below the world, so it never covers the play area in either mode.
+ *
+ * `data-weapon` is set by script when there is a weapon to show at all: a run
+ * with no faction carries none, and the fire control keeps its own star.
+ */
+#weapon-ready {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  width: 40px;
+  height: 40px;
+  display: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+  /* 40% while the weapon cannot fire; full the moment it can. */
+  opacity: 0.4;
+  transform: translateX(-50%);
+  transition: opacity 90ms linear;
+}
+
+body[data-screen="climbing"] #weapon-ready[data-weapon="on"] {
+  display: block;
+}
+
+/* The centre fire control is 68 px tall, 20 px above the inset, so 34 px puts
+   a 40 px icon across the middle of it. Not where the fire control is hidden
+   for want of a touchscreen (item 5): there the icon keeps its own place at
+   the bottom centre, which is where keyboard play has always put it. */
+body[data-controls="on"]:not([data-pointer="fine"]) #weapon-ready {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 34px);
+}
+
+#weapon-ready[data-ready="1"] {
+  opacity: 1;
+}
+
+/* The star the fire control carries is its affordance until there is a weapon
+   to put in its place. */
+body[data-weapon="on"] #fire > svg {
+  opacity: 0;
+}
+
+/*
+ * The pulse as it becomes ready: transform and opacity only (spec 7.6), 220 ms,
+ * and nothing at all under reduced motion - the readiness is information and
+ * the beat is decoration.
+ */
+@keyframes weapon-ready-pulse {
+  from {
+    transform: translateX(-50%) scale(1);
+  }
+  40% {
+    transform: translateX(-50%) scale(1.22);
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+#weapon-ready[data-pulse="on"] {
+  animation: weapon-ready-pulse 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #weapon-ready {
+    transition: none;
+  }
+
+  #weapon-ready[data-pulse="on"] {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------- sound */
+
+/*
+ * The mute button (Phase 3G, decision E).
+ *
+ * Top right, in both the places decision E names - the climb screen and the
+ * start screen - and above the panels, because it is the same control in both
+ * and a control that moved between screens would be a control the player has
+ * to find twice. Matte, like everything that is not a steering control.
+ *
+ * It sits over the letterboxed world rather than in a band of its own: 36 px
+ * in the corner, where the altitude readout is not (that is drawn at the top
+ * left of the canvas) and where no control reaches.
+ */
+#sound {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(242, 233, 222, 0.18);
+  border-radius: 10px;
+  background: rgba(10, 9, 8, 0.72);
+  color: var(--bit);
+  opacity: 0.8;
+  z-index: 6;
+}
+
+/*
+ * On every screen (prompt M1, milestone 3).
+ *
+ * It was the climb screen and the start screen, because it only muted. Now
+ * that it opens the volume panel it belongs everywhere a player might want
+ * the volume - tap-to-begin and the result screen included, where the music
+ * is still playing. The screens cover the stage but carry no `z-index`, and
+ * this does, so it sits over them as it always has on the start screen.
+ */
+body[data-screen="climbing"] #sound,
+body[data-screen="attract"] #sound,
+body[data-screen="ready"] #sound,
+body[data-screen="result"] #sound {
+  display: flex;
+}
+
+#sound:focus-visible {
+  outline: 2px solid var(--cut);
+  outline-offset: 2px;
+}
+
+/*
+ * A muted game, shown on the button.
+ *
+ * `data-muted` since prompt M1, not `aria-pressed`: the button opens a panel
+ * now, so what is pressed or not is the Mute toggle inside it, and a button
+ * that claimed to be a pressed toggle while being an expander would be a lie
+ * to a screen reader. The look is unchanged - a player who can hear nothing
+ * can still see why at a glance.
+ */
+#sound[data-muted="yes"] {
+  color: var(--cut);
+  border-color: rgba(255, 176, 0, 0.4);
+}
+
+/* One icon at a time: the crossed-out speaker is what muted looks like. */
+#sound .sound-off,
+#sound[data-muted="yes"] .sound-on {
+  display: none;
+}
+
+#sound[data-muted="yes"] .sound-off {
+  display: block;
+}
+
+/*
+ * The volume panel (prompt M1, milestone 3).
+ *
+ * Under the speaker button that opens it, in the top right corner. The
+ * steering arrows and the fire button are anchored to the *bottom* of the
+ * stage, so there is no width at which this can cover one - which is a fact
+ * about the layout and is asserted as one in `browser/volume.spec.ts`.
+ *
+ * **Flat.** No `backdrop-filter`, no blur, no gradient, no inset shadow: the
+ * frame-rate rule in DECISIONS.md applies to everything visible during a
+ * climb, and this is visible during a climb. A solid fill and a one-pixel
+ * border, which is what the HUD's own controls amount to anyway.
+ *
+ * **In each edition's own colours, without a rule of its own.** Every colour
+ * below is one of the screens' tokens, and `body[data-edition="yeti"]`
+ * already redefines all of them - the same arrangement the side panels use.
+ * Nothing here checks which edition it is in.
+ *
+ * Nothing animates, so there is nothing for `prefers-reduced-motion` to turn
+ * off: a panel that appears is not motion.
+ */
+#volume-panel {
+  position: absolute;
+  /* Clear of the 36 px button and its own 10 px inset, plus a gap. */
+  top: calc(env(safe-area-inset-top, 0px) + 54px);
+  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  width: 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  /* Above the speaker button, which is 6. */
+  z-index: 7;
+}
+
+#volume-panel[hidden] {
+  display: none;
+}
+
+#volume-mute {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--panel-alt);
+  /* 7.4:1 on `--panel-alt` in Cosmic Jump, 9.6:1 in Yeti Jump. */
+  color: var(--text-bright);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+#volume-mute[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+#volume-mute:focus-visible,
+#volume-panel input[type="range"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/*
+ * Label above slider, not beside it. "Sound effects" and a usable range do
+ * not both fit across 160 px, and a range squeezed to 70 px is a range
+ * nobody can set on a phone.
+ */
+.vol-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.vol-row label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* 5.9:1 on `--panel` in Cosmic Jump, 7.1:1 in Yeti Jump. */
+  color: var(--text-dim);
+}
+
+#volume-panel input[type="range"] {
+  width: 100%;
+  /* A thumb a thumb can find, on the smallest screen this runs on. */
+  height: 22px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+/* The volume settings, on the start screen. */
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.setting input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold);
+}
+
+.setting input[type="range"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+#controls {
+  display: none;
+}
+
+body[data-controls="on"] #controls {
+  display: block;
+}
+
+body[data-screen="attract"] #controls,
+body[data-screen="result"] #controls {
+  display: none;
+}
+
+/*
+ * No thumb controls on a desktop (the desktop panels brief, item 5).
+ *
+ * The three big round buttons are anchored to the edges of the stage, so on a
+ * wide screen they sit out in the margins beside the column - a long way from
+ * the game, and nothing a player with a keyboard will ever press. They are
+ * hidden whenever this page has only ever seen a precise, hovering pointer.
+ *
+ * `data-pointer` is written by `input.ts`, not by a media query, and it is
+ * **"has a touch arrived", not "could one"**: a Windows laptop with a
+ * touchscreen reports a coarse primary pointer and showed these to somebody
+ * holding a mouse, which is the bug. The first touch anywhere on the page
+ * flips the attribute for the rest of the session and the buttons come back,
+ * so a touchscreen laptop is a touchscreen laptop the moment it is used as
+ * one. Phones and tablets never match this at all.
+ *
+ * Keyboard play is untouched: these are the on-screen controls and nothing
+ * else.
+ */
+body[data-pointer="fine"] #controls {
+  display: none;
+}
+
+.control {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  width: 76px;
+  height: 76px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--cut);
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  contain: layout paint;
+
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.1) 42%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0.5px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 140ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+#steer-left {
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+}
+
+#steer-right {
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
+}
+
+/* Centred between the two steering buttons, in the same glass (4.7.2). It is
+   a touch smaller so the thumb reaching across lands on the steering buttons
+   by default, and has to aim for fire. */
+#fire {
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translateX(-50%);
+}
+
+#fire[data-held="true"] {
+  transform: translateX(-50%) scale(0.94);
+}
+
+/**
+ * The readiness sweep.
+ *
+ * A disc that grows from nothing to full as the cooldown runs out, in the same
+ * amber the press tint uses. Spec 7.6 allows transform and opacity only - a
+ * conic gradient swept by angle would repaint the whole button every frame, and
+ * these controls sit over a canvas redrawing at 60 Hz - so readiness is carried
+ * by `--ready` straight into a scale, and the compositor does the rest.
+ */
+.control-sweep {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 176, 0, 0.42),
+    rgba(255, 176, 0, 0.16) 70%,
+    rgba(255, 176, 0, 0) 100%
+  );
+  transform: scale(var(--ready, 1));
+  opacity: calc(0.35 + 0.5 * var(--ready, 1));
+  transition:
+    transform 90ms linear,
+    opacity 90ms linear;
+}
+
+/* Fully ready reads as a steady glow rather than a growing one, so a player
+   can tell "ready" from "nearly ready" at a glance. */
+#fire[data-ready="1"] .control-sweep {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-sweep {
+    transition: none;
+  }
+}
+
+.control::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 55% at 30% 22%,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.control::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0.45) 55deg,
+    rgba(255, 255, 255, 0) 120deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%);
+  mask: radial-gradient(closest-side, transparent 72%, #000 74%);
+}
+
+.control svg {
+  position: relative;
+  z-index: 1;
+}
+
+.control[data-held="true"] {
+  transform: scale(0.94);
+  background: linear-gradient(150deg, rgba(255, 176, 0, 0.3), rgba(255, 176, 0, 0.1));
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
+    inset 0 0 0 0.5px rgba(255, 176, 0, 0.45),
+    inset 0 6px 14px rgba(0, 0, 0, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--cut);
+  outline-offset: 3px;
+}
+
+/* The runtime performance guard sets data-glass="off" when the compositor
+   cannot keep up with re-sampling behind the buttons every frame. */
+#controls[data-glass="off"] .control {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(20, 16, 14, 0.88);
+}
+
+#controls[data-glass="off"] .control::before,
+#controls[data-glass="off"] .control::after {
+  display: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .control {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(20, 16, 14, 0.88);
+  }
+
+  .control::before,
+  .control::after {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .control {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+      0 10px 26px rgba(0, 0, 0, 0.38);
+    color: var(--bit);
+  }
+}
+
+/* ----------------------------------------------------------------- screens */
+
+#screens {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 24px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  /* The landing page's night, so pressing Play is not a change of scene
+     (Phase 3J, decision H). Still nearly opaque: the world is behind it.
+     A section with its own palette sets `--panel-wash` (amendment 6); with
+     none set this is the value it has always been. */
+  background: var(--panel-wash, rgba(13, 18, 48, 0.97));
+  color: var(--cream);
+  pointer-events: auto;
+  /*
+   * Phase 3H: the start screen gained a nickname field and the result screen
+   * a feedback box, and on a short phone in landscape the two of them are
+   * more than fits. A centred flex column that overflows hides its own top
+   * edge, so the panel scrolls - and `safe` keeps the centring for the
+   * ordinary case while putting the start edge first when it does not fit.
+   */
+  overflow-y: auto;
+}
+
+@supports (justify-content: safe center) {
+  .panel {
+    justify-content: safe center;
+  }
+}
+
+.panel.bare {
+  background: transparent;
+  justify-content: flex-end;
+  text-align: center;
+  padding-bottom: 25%;
+}
+
+body[data-screen="attract"] #attract,
+body[data-screen="ready"] #ready,
+body[data-screen="result"] #result {
+  display: flex;
+}
+
+/*
+ * The invite gate (Phase 3H, decision D).
+ *
+ * Over everything, including the screens, and the screens are hidden behind
+ * it rather than merely covered: until the code is accepted the server will
+ * not open a run or hand over a leaderboard, so there is nothing behind this
+ * to look at or tab into.
+ */
+#invite {
+  display: none;
+  z-index: 10;
+}
+
+body[data-gate="on"] #invite {
+  display: flex;
+}
+
+body[data-gate="on"] #screens,
+body[data-gate="on"] #controls,
+body[data-gate="on"] #sound,
+body[data-gate="on"] #weapon-ready {
+  display: none;
+}
+
+#invite form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* A labelled text field: the nickname editor, the invite code. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.field input[type="text"] {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line-soft);
+  background: var(--row);
+  color: var(--cream);
+}
+
+.field input[type="text"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Feedback after a run (Phase 3H, decision F). */
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback[hidden] {
+  display: none;
+}
+
+.feedback-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.feedback textarea {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line-soft);
+  background: var(--row);
+  color: var(--cream);
+  resize: vertical;
+}
+
+.feedback textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-row button {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.feedback-row .status {
+  font-size: 13px;
+}
+
+/*
+ * The title: logo A itself (decision H), not type set in the display face.
+ *
+ * It is a picture of the name, so it carries no text and is hidden from a
+ * reader - the page's h1 is still the one accessible "Cosmic Jump" it has
+ * always been, and the wordmark has always been decoration.
+ */
+.wordmark {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Beats the `.panel > *` column width below, which is for text. The logo is
+   the title of the screen, not a paragraph: it wants to be read at a glance
+   and then leave room for the leaderboard under it. */
+.panel > .wordmark {
+  width: min(100%, 220px);
+}
+
+.lede {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+  max-width: 34ch;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/*
+ * Daily and monthly, side by side. Two tabs rather than two screens: the
+ * monthly board is a different question about the same climbs, not a
+ * different place.
+ */
+.board-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.board-tabs button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 2px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--row);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.board-tabs button[aria-selected="true"] {
+  background: var(--gold);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.board-tabs button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/*
+ * The climb picker (amendment 5). Two cards side by side, the chosen one lit:
+ * gold for the first climb, as every other choice in the game is, and forge
+ * light for the Cinder Dominion, so the choice already looks like the climb.
+ */
+.climbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+/*
+ * A panel that sets `display` has to say what `hidden` means (amendment 6).
+ *
+ * `hidden` is an attribute the browser honours with `display: none` in its
+ * own stylesheet, which any `display` rule here outranks. Cosmic Jump never
+ * noticed: it always has two climbs and seven climbers, so neither of these
+ * panels was ever hidden. Yeti Jump hides both - one climb and one climber -
+ * and without these two lines it would show an empty heading and a row of
+ * nothing instead.
+ */
+.climbs[hidden],
+.characters[hidden] {
+  display: none;
+}
+
+.climb {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 2px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--row);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.climb-name {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.climb-note {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.climb[aria-checked="true"] {
+  background: var(--gold);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.climb.cinder[aria-checked="true"] {
+  background: linear-gradient(160deg, #ffb21f 0%, #ff6a13 45%, #d7260b 100%);
+  border-color: #1c0a06;
+  color: #1c0a06;
+  box-shadow: 0 0 18px rgba(255, 106, 19, 0.45);
+}
+
+.climb:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* The points board lists a player, not a run, so there is nothing to click. */
+.board ol.points li {
+  padding: 7px 10px;
+}
+
+/*
+ * Waiting for the next stretch of column (amendment 4.1.9). No frames are
+ * advancing behind this, so it must be unmistakably a pause and not a stall.
+ */
+#buffering {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(10, 9, 8, 0.82);
+  border: 1px solid rgba(242, 233, 222, 0.18);
+  color: var(--bit);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  z-index: 5;
+}
+
+#buffering[hidden] {
+  display: none;
+}
+
+#buffering .spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 233, 222, 0.25);
+  border-top-color: var(--cut);
+  animation: buffer-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #buffering .spinner {
+    animation: none;
+  }
+}
+
+@keyframes buffer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.machine {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  word-break: break-all;
+  opacity: 0.82;
+}
+
+.figure {
+  font-family: var(--display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-size: 96px;
+  line-height: 1;
+  margin: 0;
+  color: var(--gold);
+}
+
+.figure .unit {
+  font-size: 24px;
+  margin-left: 8px;
+  opacity: 0.8;
+}
+
+.big {
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 400;
+  margin: 0 0 6px;
+  color: var(--cream);
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.board {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  max-height: 34vh;
+  overflow-y: auto;
+  /*
+   * It keeps its own height and lets the panel scroll instead (Phase 3H).
+   * Squeezed by a flex parent it became a scrollable box with nothing
+   * focusable in it, which is unreachable by keyboard and which axe is right
+   * to refuse. Full, it scrolls on its own and every row is a button.
+   */
+  flex-shrink: 0;
+}
+
+.board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board li {
+  display: grid;
+  grid-template-columns: 2.5em 1fr auto;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.board li.mine {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.board .rank {
+  color: var(--text-dim);
+}
+
+.board .empty {
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/*
+ * The gold pill (decision H), the same button the landing page presses.
+ * `primary` is the thing to do; `secondary` is the way out of it.
+ */
+button.primary,
+button.secondary {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  /* A pill with a label folded over two lines is not a pill. */
+  white-space: nowrap;
+  padding: 13px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+button.primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+button.primary:hover {
+  background: var(--gold-bright);
+}
+
+button.secondary {
+  background: var(--panel);
+  color: var(--cream);
+  border-color: var(--line-soft);
+  box-shadow: none;
+}
+
+button.secondary:hover {
+  border-color: var(--gold);
+}
+
+button.primary:focus-visible,
+button.secondary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Keep panel content to a readable column on a wide screen. The canvas is
+   always 360 world pixels wide, so the text should not sprawl either. */
+.panel {
+  align-items: center;
+}
+
+.panel > * {
+  width: min(100%, 420px);
+}
+
+/* Replay banner. Matte, like everything that is not a steering control. */
+#replay-banner {
+  position: absolute;
+  /* Bottom centre: clear of the altitude readout, which is the hero and grows
+     to four digits, and in reach of a thumb. The steering controls are hidden
+     while watching, so this space is free. */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Positioned at left: 50%, so without this it shrink-to-fits into half the
+     stage and wraps its own label. */
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  padding: 6px 8px 6px 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--cut);
+  background: rgba(10, 9, 8, 0.82);
+  border: 1px solid rgba(255, 176, 0, 0.35);
+  /* The strip itself must not swallow taps meant for the world behind it. */
+  pointer-events: none;
+  z-index: 2;
+}
+
+#replay-exit {
+  pointer-events: auto;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--void);
+  background: var(--cut);
+  border: 0;
+  border-radius: 2px;
+  /* Comfortably past the minimum target size for a thumb. */
+  min-width: 56px;
+  min-height: 32px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+#replay-exit:focus-visible {
+  outline: 2px solid var(--bit);
+  outline-offset: 2px;
+}
+
+/* Steering does nothing during a replay, so do not offer it. */
+body[data-replay="on"] #controls {
+  display: none;
+}
+
+#replay-banner[hidden] {
+  display: none;
+}
+
+/* A leaderboard row is a button when its climb can be watched back. */
+.board li button {
+  display: contents;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.board li button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* The page keeps a heading for assistive technology on every screen; the
+   visible wordmark on the attract screen is decoration. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Amendment 3: time is a permanent leaderboard column, and a summit is crowned. */
+.board li {
+  grid-template-columns: 2.4em 1fr auto 5.2em;
+}
+
+.board .alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.board .time,
+.time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.crown {
+  color: var(--crown);
+  flex: none;
+}
+
+.crown-slot {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  color: var(--crown);
+}
+
+.crown-slot[hidden] {
+  display: none;
+}
+
+.crown-slot .crown {
+  width: 34px;
+  height: 27px;
+}
+
+/* The run's time, under its height. Right-aligned is for the column in the
+   leaderboard; here it belongs under the figure it describes. */
+p.time {
+  margin: -6px 0 0;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-align: left;
+  color: var(--text);
+}
+
+/* The crown and the figure carry the top of the climb. There is no title. */
+body[data-crowned="yes"] .figure {
+  color: var(--crown);
+}
+
+/* ------------------------------------------------------------ characters */
+
+/*
+ * Character choice. Purely cosmetic - the collision box is the same whichever
+ * is picked - so it sits quietly above the start button rather than presenting
+ * itself as a decision with consequences.
+ */
+.characters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.characters-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.character-list {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  overflow-x: auto;
+}
+
+/*
+ * A character card, in the landing page's shape: the picture on its own
+ * stand, the name under it, a gold border when it is the one chosen.
+ */
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 76px;
+  padding: 6px 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--panel-alt);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.character:hover {
+  border-color: var(--line-soft);
+}
+
+.character[aria-checked="true"] {
+  border-color: var(--gold);
+  background: var(--stand);
+}
+
+.character:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/*
+ * The sprite is drawn with the figure's feet on the bottom edge of its canvas,
+ * so the frame is given the canvas's own 80:104 shape and the image fills it.
+ * Anything else would crop the feet or float the figure.
+ */
+.character-art {
+  width: 56px;
+  height: 73px;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: auto;
+  /* The stand the figure's feet sit on, as on the landing page's cards. */
+  background: var(--stand);
+  border-radius: 10px;
+}
+
+.character[aria-checked="true"] .character-art {
+  background: var(--well);
+}
+
+.character-name {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.character[aria-checked="true"] .character-name {
+  color: var(--cream);
+}
+
+/*
+ * Connecting a Sui wallet (amendment 7.1), in the 3J look.
+ *
+ * Quiet on purpose. Connecting changes nothing about the climb, so nothing
+ * here competes with Start climbing: a secondary pill, the same one the
+ * result screen uses to get out of things, and a shortened address once it is
+ * done.
+ */
+.wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet[hidden],
+.wallet-choices[hidden],
+.wallet-linked[hidden] {
+  display: none;
+}
+
+.wallet-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.wallet-choice {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--row);
+  color: var(--cream);
+  border: 2px solid var(--line-soft);
+}
+
+.wallet-choice:hover {
+  border-color: var(--gold);
+}
+
+.wallet-choice:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.wallet-linked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* The address, in a face where 0 and O cannot be confused for each other. */
+.wallet-address {
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--cream);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--row);
+  border: 2px solid var(--line-soft);
+}
+
+/* A control that reads as a link: the way out, with no weight of its own.
+   Both the Disconnect button and the "Back to the website" anchor. */
+button.link,
+a.link {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+button.link:hover,
+a.link:hover {
+  color: var(--gold);
+}
+
+button.link:focus-visible,
+a.link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/*
+ * "Back to the website", at the foot of the start screen (Phase 4A).
+ *
+ * The quietest thing on the panel: it is a way out, not a thing to do, so it
+ * reuses the same `.link` treatment as Disconnect rather than taking a pill
+ * of its own and competing with Start climbing.
+ */
+.home {
+  margin: 0;
+  text-align: center;
+}
+
+/*
+ * The congratulations panel on the result screen (amendment 8.7.4).
+ *
+ * **The box is empty in the markup and in this file**: nothing here names
+ * anything, pictures anything or says anything, because every word and the
+ * picture come from the server and only for the wallet that earned them. What
+ * is here is a shape - a bordered block in the section's accent - and a shape
+ * announces nothing.
+ */
+.summit-panel {
+  margin: 4px auto 0;
+  width: min(420px, 100%);
+  padding: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: var(--panel, rgba(255, 255, 255, 0.04));
+  text-align: center;
+}
+
+.summit-panel[hidden] {
+  display: none;
+}
+
+.summit-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: var(--gold-bright, var(--cream));
+}
+
+.summit-panel p {
+  margin: 0 0 8px;
+}
+
+.summit-art {
+  width: 120px;
+  height: 120px;
+  margin: 8px auto 0;
+}
+
+.summit-badge-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-bright, var(--cream));
+}
+
+.summit-mint {
+  display: inline-block;
+  margin: 6px 0 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* The same pill, as a real button once minting is open (Y2 milestone 5). */
+button.summit-mint {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+button.summit-mint[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.summit-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/*
+ * The run that earns the Yeti Climber badge (Y2 milestone 5). An empty box in
+ * the markup: the badge's name and every word of it come from the server.
+ */
+.climber-earned {
+  margin: 14px auto 0;
+  max-width: 420px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(111, 211, 255, 0.35);
+  background: rgba(10, 28, 59, 0.55);
+  text-align: center;
+}
+
+.climber-earned p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.climber-earned a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------- the desktop side panels */
+
+/*
+ * The desktop side panels (the desktop panels brief).
+ *
+ * On a wide screen with a mouse the 360 x 640 column sits in the middle with a
+ * lot of nothing at each side. Everything in this section fills that nothing:
+ * the band's sky behind, "your climb" on the left, "everyone else" on the
+ * right.
+ *
+ * **Nothing here applies to a phone, a tablet or a narrow window.** The gate
+ * is `body[data-panels="on"]`, written by `side/panels.ts` only when the
+ * pointer is precise and hovering, the window is at least 1,100 px wide and at
+ * least 280 px is free at each side of the column - measured, because the
+ * column is scaled to fit the window's height and no media query can work out
+ * what is left beside it. With the attribute off, every rule below is inert
+ * and the game looks exactly as it did.
+ *
+ * **The accent and the faces.** `--cut` is the altitude readout's own amber,
+ * so the panels read as part of the same instrument; the type is the page's
+ * two served faces, because the readout's declared face (Saira Condensed) is
+ * not one of them and matching it literally would set the panels in the system
+ * sans while the rest of the page is in Lilita One and Nunito.
+ *
+ * **The climb stays calm.** Nothing out here moves while a run is on, except
+ * the tracker's height marker, which creeps linearly. Every fade is 1.5 s or
+ * slower and every one of them is turned off under `prefers-reduced-motion`.
+ */
+
+:root {
+  /*
+   * The column and the margins, in CSS pixels, written by the renderer's own
+   * layout - the one place that knows how the world was letterboxed.
+   */
+  --column-w: 360px;
+  --column-h: 640px;
+  --side-w: 0px;
+  /* A panel: comfortable, capped, and never closer than 24 px to the edge. */
+  --panel-w: min(340px, max(0px, var(--side-w) - 48px));
+  /* How long a sky cross-fade takes. The brief's figure. */
+  --sky-fade: 1500ms;
+
+  /*
+   * The panels' own tokens, so one section can be dressed twice.
+   *
+   * **Prompt G1 restyled these as sticker-book panels** to match the game's
+   * art: a 3 px ink outline on everything, a hard offset ink shadow
+   * underneath, and a coloured title plaque shaped like a platform. The
+   * tokens below are the whole of the difference between the two editions -
+   * the rules that use them are written once, and `body[data-edition="yeti"]`
+   * sets the second set.
+   *
+   * **Every value is a brand token** (`brand.css`), not a hex literal: the
+   * design canvas this prompt was given spells the same colours out by hand,
+   * and a second copy of `#ffc24b` here is one more place for a shade to
+   * drift from the logo that is drawn with it.
+   *
+   * `--side-accent` stays `--cut`, the altitude readout's amber, which is
+   * what makes the panels read as part of the same instrument. The **HUD is
+   * not restyled** (amendment 6, ground rule 2) and nothing here touches it.
+   */
+  --side-accent: var(--cut);
+  --side-ink: var(--bit);
+  /*
+   * A card's fill. **One flat colour**, which is a measured decision and not
+   * a stylistic one: a soft gradient under an inset shadow on these boxes cost
+   * WebKit a third of the climb's frame rate (DECISIONS.md, "The panels must
+   * not cost the climb frames"), and `side.test.ts` holds this flat.
+   *
+   * It was translucent, so the band's sky showed through. It is opaque now,
+   * which the sticker look needs and which is also the cheaper of the two:
+   * there is no blending to do.
+   */
+  --side-wash: var(--panel);
+  /** A card inside a card: a tile, a chip's neighbour, the icon wells. */
+  --side-card-alt: var(--panel-alt);
+  /** The ink everything is outlined and shadowed in. */
+  --side-outline: var(--ink);
+  /** The plaque: a platform's light top, and the darker 5 px underside. */
+  --side-plaque: var(--gold);
+  --side-plaque-under: #e0962a;
+  /** Paper: the plaque's badge, a keycap's face, the cloud at the top. */
+  --side-petal: var(--cream);
+  /**
+   * A label printed **on** paper rather than on the panel.
+   *
+   * `--text-dim` is a grey for a dark panel and reads at 1.3:1 on cream, so
+   * the one banner with a paper fill needs an ink of its own. This is 5.8:1
+   * on `--side-petal`, measured.
+   */
+  --side-on-paper-dim: #8a5200;
+  /** A height, in the climb's own amber. */
+  --side-height: var(--cut);
+  /** A visible line inside a card: the three dots, a dashed divider. */
+  --side-line-soft: var(--line-soft);
+  /** The vine that hangs off the tracker (Cosmic Jump only). */
+  --side-stem: #4f9a3c;
+  --side-leaf: #7cc95a;
+  /** The rung the thorns stand on, in the guide's third tile. */
+  --side-rung: #8a5a33;
+  /** The three medals, gold, silver and bronze. */
+  --side-medal-1: var(--gold);
+  --side-medal-2: #d5dcf0;
+  --side-medal-3: #e0965a;
+  /** Ice, and the rope's two strands. Yeti Jump dresses these; see below. */
+  --side-frost: var(--cream);
+  --side-rope-light: var(--cream);
+  --side-rope-dark: var(--gold);
+  --side-hairline: rgba(242, 233, 222, 0.07);
+  --side-rule: var(--line);
+  --side-ghost: rgba(242, 233, 222, 0.45);
+  --side-tint: rgba(255, 176, 0, 0.16);
+}
+
+/*
+ * Yeti Jump's panels, through the hook that already dresses the rest of that
+ * section (amendment 6, decision D).
+ *
+ * The **HUD** is deliberately not restyled - the altitude readout, the
+ * controls and the weapon-ready icon look identical in both sections, which is
+ * Y1's ground rule 2 and is why `--cut` is not touched here. The panels are
+ * not the HUD: they are the furniture around the column, and the brief asks
+ * for them in the icy palette, which is `--gold` and `--cream` under this
+ * attribute.
+ */
+body[data-edition="yeti"] {
+  --side-accent: var(--gold);
+  --side-ink: var(--cream);
+  --side-wash: var(--panel);
+  --side-card-alt: var(--panel-alt);
+  --side-outline: var(--ink);
+  --side-plaque: var(--gold);
+  --side-plaque-under: #3fa9d9;
+  --side-petal: var(--cream);
+  /* 5.8:1 on this edition's white paper, measured. */
+  --side-on-paper-dim: #1f6b94;
+  /* A height in ice rather than in amber: the panels are the furniture, and
+     the furniture is this section's. `--cut` itself is untouched, which is
+     what keeps the altitude readout identical in both sections. */
+  --side-height: var(--gold-bright);
+  --side-line-soft: var(--line-soft);
+  /* No vine here - the snowcaps and the icicles do this job - so the two
+     greens are left at their Cosmic values and nothing reads them. */
+  --side-medal-1: var(--crown);
+  --side-medal-2: #b9c4dc;
+  --side-medal-3: #e0965a;
+  --side-frost: #cfeeff;
+  /* Snow, not timber: a thorny rung up here is iced over like everything
+     else. The two greens above are left alone - thorns are thorns. */
+  --side-rung: #cfeeff;
+  --side-rope-light: var(--text-bright);
+  --side-rope-dark: #8fd4f5;
+  --side-hairline: rgba(168, 230, 255, 0.1);
+  --side-rule: var(--line);
+  --side-ghost: rgba(234, 244, 255, 0.45);
+  --side-tint: rgba(111, 211, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* Switch instantly instead of cross-fading, which the brief asks for. */
+    --sky-fade: 0ms;
+  }
+}
+
+/* ---------------------------------------------------------- the band's sky */
+
+/*
+ * Painting order here is **DOM order**, deliberately, and nothing in this
+ * section carries a `z-index`. The sky is the first child of the stage, so
+ * every positioned thing after it - the column, the panels, the controls, the
+ * screens - paints over it, and the screens paint over the panels, which is
+ * what lets the start screen's full-bleed panel cover them. A `z-index` on the
+ * column would have lifted it above the result screen, which is a bug that
+ * looks exactly like the result screen failing to appear.
+ */
+#sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/*
+ * One pane per margin, and **nothing behind the column**.
+ *
+ * A single full-bleed element is the obvious way to write this and it is the
+ * expensive way: the column repaints sixty times a second, and a background
+ * image underneath it is repainted with it. Measured in WebKit, the climb ran
+ * at 29 fps with the sky behind the column and at 42 with it only at the
+ * sides - which is what it ran at with no panels at all.
+ *
+ * Zero width when there are no panels, and not drawn at all, so a phone, a
+ * tablet and a narrow window keep the void they have always had.
+ */
+.sky-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--side-w);
+  display: none;
+  overflow: hidden;
+  /* Its own layer: see the note on `.side` below. */
+  will-change: transform;
+}
+
+body[data-panels="on"] .sky-pane {
+  display: block;
+}
+
+.sky-pane[data-side="left"] {
+  left: 0;
+}
+
+.sky-pane[data-side="right"] {
+  right: 0;
+}
+
+/*
+ * The band below the column, which is what the letterbox reserves for the
+ * weapon-ready icon. With the panels on, the column is always fitted to the
+ * window's height - a window wide enough to be fitted to its width would have
+ * no margins and so no panels - so there is never a band above it to fill.
+ */
+.sky-pane[data-side="foot"] {
+  left: var(--side-w);
+  right: var(--side-w);
+  top: var(--column-h);
+  width: auto;
+}
+
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /*
+   * **No filter.** Both the blur and the 60% darkening are already in the
+   * picture: `side/sky.ts` takes the band's sky down to sixteen pixels across,
+   * back up to ninety-six, and paints the black over it, all once, when the
+   * band changes. What is left here is a background image and an opacity, and
+   * that is the whole of it.
+   *
+   * It was `filter: blur(26px) brightness(0.4)`, which reads as "blurred once"
+   * and is not: a full-screen blur under a canvas redrawing at 60 Hz cost
+   * WebKit a great deal of its frame budget, which is exactly what the brief
+   * forbids. The picture is smaller and the page is cheaper.
+   */
+  opacity: 0;
+  transition: opacity var(--sky-fade) ease-in-out;
+}
+
+.sky-layer[data-shown="on"] {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- the panels */
+
+.side {
+  position: absolute;
+  /* Clear of the mute button, which stays in its corner and is 36 px at an
+     inset of 10 px: starting at 64 px means the right panel can never reach
+     it, at any window width this gate allows. */
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  width: var(--panel-w);
+  margin: 0;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 13px;
+  /* TEST */
+  opacity: 1;
+  transition: opacity 900ms ease;
+  /* Nothing out here is pressed mid-run. */
+  pointer-events: none;
+  overflow: hidden;
+  /*
+   * Each panel lays out and paints inside its own box and nowhere else, like
+   * the steering controls above: it sits over a column redrawing at 60 Hz, and
+   * a style change out here must never make the browser think about the middle
+   * of the screen.
+   */
+  contain: layout paint;
+  /*
+   * **And its own compositing layer.** A panel is still: during a climb
+   * nothing in it changes but one hairline. Promoting it means its picture is
+   * rastered when it changes and merely composited the rest of the time,
+   * rather than being drawn again every time the column beside it redraws.
+   *
+   * It costs a layer's worth of memory per panel, which a machine wide enough
+   * to be shown panels has, and it buys the guarantee the brief asks for: the
+   * scenery must not be paid for sixty times a second.
+   */
+  will-change: transform;
+}
+
+/* Centred in the margin at its own side. */
+#side-left {
+  left: calc((var(--side-w) - var(--panel-w)) / 2);
+}
+
+#side-right {
+  right: calc((var(--side-w) - var(--panel-w)) / 2);
+}
+
+body[data-panels="on"][data-screen="climbing"] .side,
+body[data-panels="on"][data-screen="ready"] .side,
+body[data-panels="on"][data-screen="result"] .side {
+  display: flex;
+}
+
+/*
+ * Between runs the panels fade up and can be used. The start screen is not
+ * one of these: there the full-bleed panel is the screen, with its own board
+ * and its own settings, and a second board beside it would be the same board
+ * twice.
+ */
+body[data-screen="result"] .side {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+}
+
+/*
+ * The game-over screen is narrowed to the column, so the panels sit beside it
+ * rather than under it. Everything inside it - the figures, the board, the
+ * feedback box and the Y2 badge and mint lines - keeps the place and the style
+ * it already had; the panel it sits in is simply no longer the whole screen.
+ */
+body[data-panels="on"][data-screen="result"] #result {
+  left: calc((100% - var(--column-w)) / 2);
+  right: calc((100% - var(--column-w)) / 2);
+}
+
+/* The invite gate is in front of everything, and there is nothing behind it. */
+body[data-gate="on"] .side,
+body[data-gate="on"] #sky {
+  display: none;
+}
+
+
+/* ----------------------------------------------- the sticker-book panels */
+
+/*
+ * The look prompt G1 asked for, in words, so the intent survives a change:
+ *
+ * **Chunky cartoon stickers, to match the game's art.** A 3 px ink outline on
+ * everything, a hard offset ink shadow underneath it with no blur, a coloured
+ * title plaque shaped like a game platform - light top, darker underside -
+ * tilted a degree as if stuck on by hand. Headings in Lilita One, body in
+ * Nunito, which are the page's two served faces and are already here.
+ *
+ * **Three things the design does that this does not, and why.**
+ *
+ * 1. **No inset shadows.** The design draws a plaque's underside as
+ *    `inset 0 -5px 0` and a card's inner ring as `inset 0 0 0 2px`. The
+ *    brief's frame-rate rule forbids inset shadows on anything visible during
+ *    a climb, hard or blurred, so both are **borders** here: a
+ *    `border-bottom-width` on the plaque and a second outline on the card.
+ *    They look the same and a border is laid out once.
+ * 2. **No gradients.** The design's rope rail is a `repeating-linear-gradient`
+ *    and the Yeti medals are three-stop gradients. The rope is an SVG
+ *    `<pattern>` instead (`side/ornaments.ts`) and a medal's scarf is a middle
+ *    band drawn as a `::before`. A gradient on four boxes out here cost WebKit
+ *    a third of the climb's frame rate once already.
+ * 3. **The hard offset shadow stays**, because `box-shadow: 0 6px 0` with no
+ *    blur radius is a solid rectangle the compositor can hand to the GPU, not
+ *    a per-pixel convolution - and the measurement at the end of this prompt
+ *    says so. Every panel is still on its own compositor layer, so what is
+ *    still is composited rather than painted again beside a column that is
+ *    not.
+ *
+ * Nothing in here moves. There is no transition, no animation and no
+ * `will-change` on an ornament: the one thing that moves out at the sides
+ * during a climb is the tracker's height marker, which creeps by `transform`,
+ * twice a second, and is the same marker it has always been.
+ */
+
+/* The "?" in the cap and on the tab takes its face from here rather than from
+   an SVG attribute, so the two served faces are named in one place. */
+.svg-display {
+  font-family: var(--display);
+}
+
+/* ------------------------------------------------------- the title plaques */
+
+/*
+ * "Your climb" and "Everyone else", as platforms stuck to the panel.
+ *
+ * The words are untouched - `side/panels.ts` wraps them and adds the badge -
+ * so each heading still reads exactly as it did to a screen reader, which is
+ * what the two `aria-labelledby` attributes in `play.html` depend on.
+ */
+.side-title {
+  position: relative;
+  align-self: flex-start;
+  margin: 0 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 14px;
+  background: var(--side-plaque);
+  color: var(--side-outline);
+  border: 3px solid var(--side-outline);
+  /* The platform's underside, as a border rather than an inset shadow. */
+  border-bottom-width: 8px;
+  border-radius: 14px;
+  border-bottom-color: var(--side-plaque-under);
+  /* The hard ink shadow: no blur radius, so it is a solid rectangle. */
+  box-shadow: 0 4px 0 var(--side-outline);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 1;
+  /* Stuck on by hand, which is the whole of the sticker look. */
+  transform: rotate(-1.5deg);
+}
+
+#side-right .side-title {
+  transform: rotate(1.2deg);
+}
+
+.plaque-badge,
+.stat-badge,
+.side-sub-badge {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.plaque-words {
+  /* The plaque is as wide as its words and no wider. */
+  white-space: nowrap;
+}
+
+/* The snowcap over a plaque, and the icicles under it (Yeti Jump). Both are
+   empty elements in Cosmic Jump, where the ornament is the empty string. */
+.plaque-snow {
+  position: absolute;
+  left: -5px;
+  top: -10px;
+  width: calc(100% + 10px);
+  height: 18px;
+  pointer-events: none;
+}
+
+.plaque-drip {
+  position: absolute;
+  left: 22px;
+  bottom: -14px;
+  pointer-events: none;
+}
+
+#side-right .plaque-drip {
+  left: auto;
+  right: 24px;
+}
+
+.plaque-snow .snowcap {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------- the cards */
+
+/*
+ * A card: one flat colour, the ink outline, the hard shadow.
+ *
+ * **`background: var(--side-wash)` and no gradient and no inset**, which
+ * `side.test.ts` asserts against this rule's own text. The second outline is
+ * the design's inner ring, drawn as a border on a `::after` rather than as
+ * `inset 0 0 0 2px`.
+ */
+.side-stats .chip,
+.side-stats .banner,
+.side-board,
+.side-extra,
+.side-highlights:not(:empty),
+.tracker {
+  position: relative;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--side-wash);
+  border: 3px solid var(--side-outline);
+  box-shadow: 0 5px 0 var(--side-outline);
+}
+
+/* The inner ring, as a shape rather than an inset shadow. */
+.side-board::after,
+.side-highlights:not(:empty)::after,
+.tracker::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 16px;
+  border: 2px solid var(--side-hairline);
+  pointer-events: none;
+}
+
+/* The snowcap over the top of a card. */
+.card-snow {
+  position: absolute;
+  left: -3px;
+  top: -11px;
+  width: calc(100% + 6px);
+  height: 16px;
+  pointer-events: none;
+}
+
+.card-snow .snowcap {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------- the tracker */
+
+/*
+ * The band tracker: a rail with a node at each band boundary, a numbered
+ * section for each band the player has stood in, and an unlabelled "?" above
+ * them.
+ *
+ * The "?" is always there, whatever has been reached. A rail that lost its cap
+ * at the top would be a rail announcing the summit, and the summit is the one
+ * thing the client is never told (amendment 4.2.2). There is no total, no band
+ * count and no summit height anywhere in this section; "Start" at the foot is
+ * the bottom of the climb, which every player can see.
+ */
+.tracker {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  /* The vine hangs off the corner, so this one card does not clip its own
+     ornament. `.side` above clips, so nothing escapes the panel. */
+  overflow: visible;
+}
+
+.tracker-rail {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  /* Clear of the inner ring on both sides. */
+  padding: 2px 2px 0;
+}
+
+.tracker-hanging {
+  position: absolute;
+  right: -14px;
+  top: -12px;
+  pointer-events: none;
+}
+
+/* The cloud with the "?" in it, and two motes above the rail. */
+.tracker-cap {
+  position: relative;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 2px;
+}
+
+.tracker-cloud {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.tracker-cloud-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 78px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--side-outline);
+}
+
+.tracker-motes {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 4px;
+  opacity: 0.9;
+}
+
+.tracker-motes svg:last-child {
+  margin-top: 14px;
+}
+
+/*
+ * The dashed stretch between the cap and the highest band reached, so the "?"
+ * is joined to the rail rather than floating over it.
+ */
+.tracker-known {
+  position: relative;
+  flex: 1 1 auto;
+  /* Band 0 at the foot of the rail, which is where the climb starts. */
+  display: flex;
+  flex-direction: column-reverse;
+  min-height: 0;
+  padding-left: 46px;
+}
+
+/* The rail's own art, behind every section: a gold bar, or a rope. */
+.tracker-rail-art {
+  position: absolute;
+  left: 23px;
+  top: -10px;
+  bottom: 0;
+  width: 16px;
+  pointer-events: none;
+}
+
+/* Cosmic Jump's rail is a gold bar with a darker right edge, which is the
+   platform's underside turned on its side. A border, not an inset shadow. */
+.tracker-bar {
+  position: absolute;
+  inset: 0;
+  background: var(--side-plaque);
+  border: 3px solid var(--side-outline);
+  border-right-width: 6px;
+  border-right-color: var(--side-plaque-under);
+  border-radius: 10px;
+}
+
+/* Yeti Jump's is a twisted rope: an SVG pattern of flat stripes, tiled in CSS
+   pixels so the twist does not shear as the panel grows. */
+.tracker-rope {
+  display: block;
+  width: 16px;
+  height: 100%;
+}
+
+.tracker-seg {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+/* The bead at the boundary this section starts at. */
+.tracker-node {
+  position: absolute;
+  left: -34px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--side-petal);
+  border: 3px solid var(--side-outline);
+}
+
+/* Yeti Jump's nodes are ice crystals: the same bead, turned. */
+body[data-edition="yeti"] .tracker-node {
+  width: 18px;
+  height: 18px;
+  left: -32px;
+  top: -9px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.tracker-seg-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+
+/* The band the climber is standing in, now. */
+.tracker-seg[data-here="yes"] .tracker-seg-label {
+  padding: 3px 10px;
+  background: var(--side-tint);
+  border-color: var(--side-accent);
+}
+
+.tracker-seg-no {
+  flex: 0 0 auto;
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--side-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.tracker-seg-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--side-petal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A band's section appears with a slow fade when it is first reached. */
+.tracker-seg {
+  animation: side-fade var(--sky-fade) ease-in-out;
+}
+
+@keyframes side-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracker-seg {
+    animation: none;
+  }
+}
+
+/* The foot of the climb. */
+.tracker-foot {
+  position: relative;
+  flex: 0 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 12px;
+}
+
+.tracker-base {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+/* Cosmic Jump stands on a platform; Yeti Jump on a mound of snow. */
+.tracker-base-slab {
+  display: block;
+  width: 64px;
+  height: 16px;
+  background: var(--side-leaf);
+  border: 3px solid var(--side-outline);
+  border-bottom-width: 7px;
+  border-bottom-color: var(--side-stem);
+  border-radius: 8px;
+}
+
+.tracker-foot-label {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/*
+ * The climber's height, and the ghost of their best.
+ *
+ * `--at` is a fraction of the labelled part of the rail, so neither marker can
+ * ever be in the "?" section and neither says anything about what is above.
+ * The height marker is moved twice a second and slides there linearly: it
+ * creeps rather than animating, which is as much motion as the margins of the
+ * screen may have while somebody is climbing.
+ *
+ * **Each marker is the full height of the rail and shows only its own bottom
+ * edge**, which is what lets it move by `transform` alone. The obvious way to
+ * place it is `bottom: calc(var(--at) * 100%)` - and `bottom` is a layout
+ * property, so a marker sliding there puts the browser through a layout and a
+ * repaint on every frame of the slide, twice a second, for the whole of a
+ * climb. Spec 7.6's rule is transform and opacity only, and it applies out
+ * here as much as it does to the fire control. A percentage translate is
+ * against the element's **own** height, which is the rail's, so `--at` lands
+ * the edge at exactly that fraction of it.
+ *
+ * The star, the snowball and the two tags hang off that bottom edge, so they
+ * are carried by the same one transform and cost nothing more.
+ */
+.tracker-at,
+.tracker-best {
+  position: absolute;
+  left: 12px;
+  right: 2px;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  transform: translateY(calc(var(--at, 0) * -100%));
+}
+
+.tracker-at {
+  border-bottom: 3px solid var(--side-height);
+  transition: transform 500ms linear;
+}
+
+.tracker-best {
+  border-bottom: 3px dashed var(--side-ghost);
+}
+
+.tracker-at-mark {
+  position: absolute;
+  left: 2px;
+  bottom: -16px;
+  line-height: 0;
+}
+
+.tracker-at-mark img {
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tracker-at-tag,
+.tracker-best-tag {
+  position: absolute;
+  right: 0;
+  bottom: -11px;
+  padding: 1px 8px 2px;
+  border-radius: 8px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tracker-at-tag {
+  background: var(--side-height);
+  border: 2px solid var(--side-outline);
+  color: var(--side-outline);
+}
+
+.tracker-best-tag {
+  background: var(--side-wash);
+  border: 2px dashed var(--side-ghost);
+  color: var(--side-petal);
+}
+
+.tracker-at[hidden],
+.tracker-best[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracker-at {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------- the stats */
+
+/*
+ * Best and Runs as chips, Next as a banner.
+ *
+ * Whatever an edition adds (`extraStats`) is another chip in the same style,
+ * so Yeti Jump's badge progress needs no rule of its own. The chips wrap: a
+ * third one goes under the first two rather than squeezing them.
+ */
+.side-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 auto;
+  /* The hard shadows under the chips need room, or the next box clips them. */
+  padding-bottom: 2px;
+}
+
+.stat-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* An edition's own chip is a phrase, not a figure, so it takes the row. */
+.side-stats .chip.wide {
+  grid-column: 1 / -1;
+}
+
+.side-stats .chip {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 12px 9px;
+  border-radius: 16px;
+  background: var(--side-card-alt);
+  box-shadow: 0 4px 0 var(--side-outline);
+  min-width: 0;
+}
+
+.side-stats .chip .stat-label {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--side-accent);
+}
+
+/*
+ * A chip's figure. The size flexes because a chip's value is not always a
+ * figure: Yeti Jump's badge chip says "7 / 10 runs to your badge", and a
+ * sentence set at 22 px would burst the chip it is in.
+ */
+.side-stats .chip .stat-value {
+  font-family: var(--display);
+  font-size: clamp(13px, 1.5vw, 22px);
+  line-height: 1.1;
+  color: var(--side-petal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-stats .banner {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  /* Paper, so the one line a player acts on is the brightest thing here. */
+  background: var(--side-petal);
+  box-shadow: 0 4px 0 var(--side-outline);
+}
+
+.side-stats .banner .stat-label {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  /* On paper, so it needs a dark ink rather than the panel's own label grey. */
+  color: var(--side-on-paper-dim);
+}
+
+.side-stats .banner .stat-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--side-outline);
+}
+
+/* ------------------------------------------------------- the keyboard hint */
+
+.side-hint {
+  margin: 0;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.side-hint[hidden] {
+  display: none;
+}
+
+.hint-keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hint-dot {
+  color: var(--text-dim);
+}
+
+/*
+ * A keycap: chunky, with a thick bottom edge so it reads as a key you press.
+ *
+ * Used by the hint here and by the How to play panel, which is why it is a
+ * class of its own rather than a rule on `.side-hint kbd`.
+ */
+.cap {
+  padding: 1px 8px 2px;
+  background: var(--side-petal);
+  color: var(--side-outline);
+  border: 2px solid var(--side-outline);
+  border-bottom-width: 4px;
+  border-radius: 7px;
+  font-family: var(--display);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* ----------------------------------------------------------- the side board */
+
+/*
+ * `clip` with a margin, not `hidden`.
+ *
+ * These cards clip, so a board too tall for a short panel does not spill into
+ * the one below it. But Yeti Jump's snow hangs 11 px over the top of every
+ * card, and `overflow: hidden` cuts it off flush, which reads as a white
+ * stripe rather than as snow. `overflow-clip-margin` is the one property that
+ * says "clip, but leave a halo", and where a browser does not have it the
+ * declaration is dropped and `clip` behaves exactly as `hidden` did - so the
+ * fallback is the board this prompt started with.
+ */
+.side-board {
+  flex: 0 1 auto;
+  overflow: clip;
+  overflow-clip-margin: 18px;
+  padding: 12px 10px 10px;
+}
+
+/*
+ * The header row, and the rows under it, on one grid.
+ *
+ * The header is `aria-hidden` (`side/panels.ts` says why): four words over
+ * four columns of a list, read out before every board, where each row already
+ * reads its rank, its name, its height and its time in that order.
+ */
+.board-head,
+.side-rows li:not(.side-gap) {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto 42px;
+  gap: 8px;
+  align-items: center;
+}
+
+.board-head {
+  padding: 0 8px 7px;
+  border-bottom: 2px solid var(--side-rule);
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.board-head-rank {
+  text-align: center;
+}
+
+.board-head-time {
+  text-align: right;
+}
+
+.side-rows {
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.side-rows li:not(.side-gap) {
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  font-size: 13px;
+}
+
+/* Every other row, a shade lighter, so the eye can follow one across. */
+.side-rows li:not(.side-gap):nth-child(even) {
+  background: var(--side-hairline);
+}
+
+.side-rows li.mine {
+  background: var(--side-tint);
+  border-color: var(--side-accent);
+}
+
+/*
+ * Three dots where the reader's own row was pulled up from below the ten, so
+ * the jump in the ranks reads as "and further down" instead of as a gap.
+ */
+.side-gap {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+
+.side-gap-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--side-line-soft);
+}
+
+.side-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The medals: gold, silver and bronze on the top three.
+ *
+ * Which three shades is each edition's, through the tokens. In Yeti Jump a
+ * medal is a snowball wearing a scarf, which is the same disc in white with a
+ * coloured band across it - drawn as a child shape, because the design's
+ * three-stop gradient is on the brief's forbidden list.
+ */
+.side-rows li[data-medal] .side-rank {
+  position: relative;
+  border-color: var(--side-outline);
+  color: var(--side-outline);
+  overflow: hidden;
+}
+
+.side-rows li[data-medal="1"] .side-rank {
+  background: var(--side-medal-1);
+}
+
+.side-rows li[data-medal="2"] .side-rank {
+  background: var(--side-medal-2);
+}
+
+.side-rows li[data-medal="3"] .side-rank {
+  background: var(--side-medal-3);
+}
+
+/* A snowball with a scarf: white, with the medal's colour as the band. */
+body[data-edition="yeti"] .side-rows li[data-medal] .side-rank {
+  background: var(--side-petal);
+}
+
+body[data-edition="yeti"] .side-rows li[data-medal] .side-rank::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 24%;
+}
+
+body[data-edition="yeti"] .side-rows li[data-medal="1"] .side-rank::before {
+  background: var(--side-medal-1);
+}
+
+body[data-edition="yeti"] .side-rows li[data-medal="2"] .side-rank::before {
+  background: var(--side-medal-2);
+}
+
+body[data-edition="yeti"] .side-rows li[data-medal="3"] .side-rank::before {
+  background: var(--side-medal-3);
+}
+
+.side-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.side-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.side-rows li.mine .side-name {
+  font-weight: 900;
+  color: var(--side-petal);
+}
+
+/* The reader's own row, named as theirs: a colour is not a label. */
+.side-you {
+  flex: 0 0 auto;
+  padding: 0 6px 1px;
+  background: var(--side-plaque);
+  border: 2px solid var(--side-outline);
+  border-radius: 6px;
+  color: var(--side-outline);
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.side-metres {
+  font-family: var(--display);
+  font-size: 14px;
+  color: var(--side-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.side-time {
+  text-align: right;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.side-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* ------------------------------------------------------ recent highlights */
+
+/*
+ * The feed under the leaderboard: recent climbs, with the good ones marked.
+ *
+ * It fills the room that was reserved for it, and when there is nothing to
+ * show it is **empty** - no placeholder, no "nothing yet", no invented row. A
+ * page whose whole point is verified climbs does not make one up.
+ */
+.side-highlights {
+  flex: 1 1 auto;
+  min-height: 40px;
+}
+
+.side-highlights:not(:empty) {
+  flex: 0 1 auto;
+  /* Clipped with a margin, so Yeti Jump's snow still hangs over the top. The
+   * board's own rule says why. */
+  overflow: clip;
+  overflow-clip-margin: 18px;
+}
+
+.side-sub {
+  position: relative;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--side-petal);
+}
+
+.side-lately {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/*
+ * The mark column is always there, whether or not a climb earned one, so the
+ * names line up down the feed rather than stepping in and out.
+ */
+.side-lately li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) auto 3.4em;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* A climb that is one of the rows listed above, at that row's own rank. */
+.side-lately li[data-rank] {
+  color: var(--text);
+}
+
+.lately-mark {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--side-accent);
+}
+
+.lately-who {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.lately-metres {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.side-lately li[data-rank] .lately-metres {
+  color: var(--side-height);
+}
+
+/*
+ * A climb that reached the top wears the same small crown the boards draw, and
+ * the feed says nothing about it: amendment 4.2 rules out leaderboard text as
+ * a place the ending may be announced, and this sits under a leaderboard.
+ */
+.lately-metres[data-summited="yes"]::before,
+.side-rows li[data-summited="yes"] .side-metres::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 8px;
+  margin-right: 5px;
+  background: var(--crown);
+  /* The crown in the board rows, as a shape rather than a second copy of the
+     drawing: five points over a flat base. */
+  clip-path: polygon(
+    0% 100%, 0% 18%, 28% 50%, 50% 0%, 72% 50%, 100% 18%, 100% 100%
+  );
+}
+
+.lately-when {
+  text-align: right;
+  font-size: 11px;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------ between runs, on the left */
+
+.side-extra {
+  flex: 0 0 auto;
+  /* Fades up with the rest of the panel when a run ends. */
+  animation: side-fade 600ms ease-out;
+}
+
+.side-extra[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-extra {
+    animation: none;
+  }
+}
+
+.side-run {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+}
+
+.side-run-value {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.05;
+  color: var(--side-height);
+}
+
+.side-run-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.side-skin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: var(--side-card-alt);
+  border: 2px solid var(--side-outline);
+}
+
+.side-skin img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.side-skin-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--side-petal);
+}
+
+.side-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: var(--side-card-alt);
+  border: 2px solid var(--side-outline);
+  color: var(--side-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.side-card:hover,
+a.side-card:focus-visible {
+  background: var(--side-tint);
+  color: var(--side-accent);
+}
+
+.side-card-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-card-tag {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--side-plaque);
+  border: 2px solid var(--side-outline);
+  color: var(--side-outline);
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------ the in-game guide (G1) */
+
+/*
+ * Two tabs in the bottom right, and the panel one of them opens.
+ *
+ * **Where it sits is decided here and nowhere else.** The script writes no
+ * coordinates: it opens and closes panels, and this section says that on a
+ * wide desktop screen the strip lives in the right-hand margin under
+ * "Everyone else", and that everywhere else it sits over the bottom right of
+ * the column. One strip, two placements, which is why there is one of each
+ * tab in the page rather than one per screen.
+ *
+ * **It obeys the same frame-rate rules as the panels beside it** (ground rule
+ * 4): no filter, no gradient, no inset shadow, flat fills, hard offset
+ * shadows, and its own compositor layer. It sits over a column redrawing
+ * sixty times a second whenever it is shown during a climb.
+ */
+.guide {
+  position: absolute;
+  z-index: 3;
+  /*
+   * **The box is tall and the contents sit at the bottom of it**, rather than
+   * the strip being a short box with a panel hung above it on `bottom: 100%`.
+   *
+   * That is what lets this carry `contain: paint` - the same containment the
+   * side panels have, and the reason they cost the climb nothing. Paint
+   * containment clips to the box, so an open panel drawn outside the strip's
+   * own box would simply not be there. Giving the box the room the panel
+   * needs, and pushing both children to its foot, keeps everything inside it.
+   *
+   * It covers a good deal of the screen, so it passes clicks through: only
+   * the tabs and an open panel take them.
+   */
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  /*
+   * **The bottom right of the screen, in the page's own gutter.** This is
+   * where it sits on a phone, on a tablet, in a narrow window and on the
+   * start screen at every width - which is every case but one, and the one
+   * is below. 340 px is the design's width; it is not `--panel-w`, because
+   * that is zero where there are no side panels to be wide.
+   */
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: min(340px, calc(100% - 32px));
+  /*
+   * Room at the top for the plaque, which hangs 20 px over the panel's own
+   * edge. Paint containment clips to this box, so without the padding the
+   * tallest panel - the one that reaches the top - would have the top of its
+   * title sliced off.
+   */
+  box-sizing: border-box;
+  padding-top: 26px;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  font-family: var(--body);
+  color: var(--side-ink);
+  pointer-events: none;
+  contain: layout paint;
+  will-change: transform;
+}
+
+/*
+ * On a wide desktop screen: the right-hand margin, under the board.
+ *
+ * Centred in the margin exactly as `#side-right` is, so the tabs line up with
+ * the panel above them, and clear of the bottom inset by the same 24 px.
+ */
+body[data-panels="on"][data-screen="climbing"] .guide,
+body[data-panels="on"][data-screen="ready"] .guide,
+body[data-panels="on"][data-screen="result"] .guide,
+body[data-screen="attract"] .guide,
+body:not([data-panels="on"])[data-screen="ready"] .guide,
+body:not([data-panels="on"])[data-screen="result"] .guide {
+  display: flex;
+}
+
+/*
+ * And the one case: beside a climb on a wide desktop screen.
+ *
+ * Centred in the right-hand margin exactly as `#side-right` is, so the tabs
+ * line up under the board, and clear of the bottom by the same 24 px. Not on
+ * the start screen, where the full-bleed panel is the whole screen and there
+ * is no margin to be in.
+ */
+body[data-panels="on"]:not([data-screen="attract"]) .guide {
+  right: calc((var(--side-w) - var(--panel-w)) / 2);
+  /*
+   * **It starts below "Everyone else"'s plaque, not beside it.**
+   *
+   * The panel opens upward over the board, which is what the brief asks for,
+   * and a panel tall enough to reach the board's title left half a word of it
+   * sticking out at the side - which reads as a mistake rather than as one
+   * thing in front of another. So the tallest a panel may be is "the top of
+   * the board's card": 64 px is where the panel starts, its plaque is 38 px
+   * tall, and 26 of the 86 is this element's own padding for the guide's own
+   * plaque. A panel with more in it than the room left scrolls, which it is
+   * built to do.
+   */
+  top: calc(env(safe-area-inset-top, 0px) + 86px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  width: var(--panel-w);
+}
+
+/* The gate is in front of everything, and there is nothing behind it. */
+body[data-gate="on"] .guide {
+  display: none;
+}
+
+.guide-tabs {
+  display: flex;
+  gap: 12px;
+}
+
+/*
+ * A tab: a chunky key, pressed down when its panel is open.
+ *
+ * The pressed state moves it 3 px down and shortens its shadow, which is the
+ * same hard-shadow trick the plaques use - a `transform` and a `box-shadow`,
+ * both cheap, and neither of them a filter.
+ */
+.guide-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--side-plaque);
+  border: 3px solid var(--side-outline);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--side-outline);
+  color: var(--side-outline);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.guide-tab[data-open="yes"] {
+  background: var(--side-petal);
+  box-shadow: 0 2px 0 var(--side-outline);
+  transform: translateY(3px);
+}
+
+.guide-tab[data-open="yes"] .tab-chevron {
+  transform: rotate(180deg);
+}
+
+.tab-badge {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.tab-badge img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+}
+
+.tab-words {
+  min-width: 0;
+}
+
+.tab-chevron {
+  flex: 0 0 auto;
+}
+
+/* Snow over the top of each tab. Empty in Cosmic Jump, where it draws nothing. */
+.tab-snow {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -9px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tab-snow svg,
+.plaque-snow svg,
+.card-snow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------ the panels */
+
+/*
+ * The panel opens **upwards** from the strip: its foot is the strip's head.
+ *
+ * `max-height` is the room above it, so a panel taller than the space scrolls
+ * inside itself and the page never does - which is the brief's rule and also
+ * the only way the kit fits on a short laptop.
+ */
+.guide-panel {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  box-sizing: border-box;
+  padding: 30px 16px 16px;
+  background: var(--side-wash);
+  border: 3px solid var(--side-outline);
+  border-radius: 22px;
+  box-shadow: 0 7px 0 var(--side-outline);
+  pointer-events: auto;
+}
+
+/*
+ * `display: flex` above beats the browser's own `[hidden] { display: none }`,
+ * so the one state the script actually sets has to be stated here. Without
+ * it both panels are open at once, which is the one thing the brief says
+ * must never happen.
+ */
+.guide-panel[hidden] {
+  display: none;
+}
+
+/*
+ * The inner ring the design draws as `inset 0 0 0 2px`.
+ *
+ * A border on a pseudo-element instead, for the reason every other card out
+ * here has one: an inset shadow is on the brief's forbidden list whether or
+ * not it is blurred, and this box is on screen during a climb.
+ */
+.guide-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--side-hairline);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+/* The little pointer down to the tab that opened it. */
+.guide-point {
+  position: absolute;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: var(--side-wash);
+  border-right: 3px solid var(--side-outline);
+  border-bottom: 3px solid var(--side-outline);
+  transform: rotate(45deg);
+}
+
+#guide-kit .guide-point {
+  left: 22%;
+}
+
+#guide-rules .guide-point {
+  right: 22%;
+}
+
+/* The plaque, the same shape the side panels' titles take. */
+.guide-plaque {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 16px 7px;
+  white-space: nowrap;
+  background: var(--side-plaque);
+  border: 3px solid var(--side-outline);
+  border-bottom-width: 7px;
+  border-bottom-color: var(--side-plaque-under);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--side-outline);
+  color: var(--side-outline);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateX(-50%) rotate(-1.2deg);
+}
+
+#guide-rules .guide-plaque {
+  transform: translateX(-50%) rotate(1.2deg);
+}
+
+.guide-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--side-card-alt);
+  border: 2px solid var(--side-outline);
+  border-radius: 50%;
+  color: var(--side-ink);
+  cursor: pointer;
+}
+
+/*
+ * **The panel scrolls inside itself; the page never does.**
+ *
+ * The scroller is the body rather than the panel, so the plaque that sits
+ * over the panel's top edge and the pointer that sits under its bottom one
+ * are not clipped away by the very thing that makes it fit.
+ */
+.guide-body {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.guide-lede {
+  /* Clear of the close button in the corner above it, which is 30 px at an
+     inset of 10 px. The text is centred, so both sides give way. */
+  margin: 0 0 12px;
+  padding: 0 26px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.guide-head {
+  margin: 14px 0 8px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--side-accent);
+}
+
+.guide-head:first-child {
+  margin-top: 0;
+}
+
+.guide-aside {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.guide-note {
+  margin: 14px 0 0;
+  padding: 8px 10px;
+  background: var(--side-card-alt);
+  border: 2px solid var(--side-outline);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--side-ink);
+}
+
+/* ------------------------------------------------------------- the kit */
+
+.kit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-row {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+/*
+ * The round well each icon sits in.
+ *
+ * The design rings it with `inset 0 0 0 3px`; this is a second border on a
+ * pseudo-element, which draws the same ring and is not an inset shadow.
+ */
+.kit-well {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  box-sizing: border-box;
+  background: var(--side-card-alt);
+  border: 3px solid var(--side-outline);
+  border-radius: 50%;
+}
+
+.kit-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--side-plaque);
+  border-radius: 50%;
+}
+
+.kit-well img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+
+.kit-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kit-name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--side-ink);
+}
+
+.kit-chip {
+  padding: 0 7px 1px;
+  background: var(--side-plaque);
+  border: 2px solid var(--side-outline);
+  border-radius: 999px;
+  color: var(--side-outline);
+  font-family: var(--display);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.kit-line {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.kit-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 10px;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--side-accent);
+}
+
+.kit-divider::before,
+.kit-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 2px dashed var(--side-rule);
+}
+
+/* --------------------------------------------------------- how to play */
+
+.guide-keys {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.key-set {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.key-or {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.key-job {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--side-ink);
+}
+
+.guide-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  text-align: center;
+  background: var(--side-card-alt);
+  border: 2px solid var(--side-outline);
+  border-radius: 12px;
+}
+
+.guide-tile.wide {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 10px;
+  text-align: left;
+  border-radius: 14px;
+}
+
+.guide-tile.wide .tile-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.guide-tile.wide .tile-words strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--side-ink);
+}
+
+.tile-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-art img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tile-label {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--side-ink);
+}
+
+.guide-ends {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.guide-closing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  background: var(--side-petal);
+  border: 2px solid var(--side-outline);
+  border-radius: 12px;
+  color: var(--side-outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.closing-seal {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.closing-seal img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/*
+ * **Nothing here moves.** A tab opens its panel and the panel is there; the
+ * brief allows a fade of up to 200 ms and this takes none of it, so there is
+ * nothing for `prefers-reduced-motion` to switch off and nothing animating
+ * beside a running climb.
+ */

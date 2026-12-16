@@ -1,0 +1,31 @@
+{
+  "epochs": 53,
+  "storedAt": "2026-11-26T23:38:10.979Z",
+  "blobs": [
+    {
+      "slot": "climber",
+      "file": "yeti-climber-badge.png",
+      "bytes": 103280,
+      "blobId": "dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ",
+      "blobObjectId": "0x9f8f6633c2c368ac518a0c0ae34f9ddeff92a7dc511fed7ff38ff0a5321ddd6a",
+      "endEpoch": 662,
+      "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ"
+    },
+    {
+      "slot": "summit",
+      "file": "yeti-summit-badge.png",
+      "bytes": 85848,
+      "blobId": "sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc",
+      "blobObjectId": "0xd903172061cacadf7030ab7fadcbdd20c4cdd9bd3b3d9afcd9082ba3d49f01bd",
+      "endEpoch": 662,
+      "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc"
+    }
+  ],
+  "renewed": [
+    {
+      "at": "2026-12-14",
+      "toEpoch": 662,
+      "digest": "2QD8mWiwCvSnszMkiN4wK44ShaEQL1jXSsBHxYp8tvne"
+    }
+  ]
+}

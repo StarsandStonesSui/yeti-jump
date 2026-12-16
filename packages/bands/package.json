@@ -1,0 +1,10 @@
+{
+  "name": "@cosmic-jump/bands",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The band table and the summit height. Server and verifier only; never imported by the client.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

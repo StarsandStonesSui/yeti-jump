@@ -1,0 +1,15 @@
+{
+  "band": 10,
+  "name": "Starfield",
+  "fallbackBase": "#050508",
+  "accent": "#FFC24B",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "de9ffc8847b1/sky.webp",
+      "parallax": 0,
+      "tile": false
+    }
+  ],
+  "props": []
+}

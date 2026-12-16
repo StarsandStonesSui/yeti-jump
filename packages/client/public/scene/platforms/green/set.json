@@ -1,0 +1,17 @@
+{
+  "set": "green",
+  "anchorX": 9,
+  "anchorY": 12,
+  "sprites": {
+    "angled": "platforms/green/angled.webp",
+    "breakable": "platforms/green/breakable.webp",
+    "chunkFrames": "platforms/green/chunks.json",
+    "chunks": "platforms/green/chunks.webp",
+    "moving": "platforms/green/moving.webp",
+    "solid": "platforms/green/solid.webp",
+    "spring": "platforms/green/spring.webp",
+    "static": "platforms/green/static.webp",
+    "thorny": "platforms/green/thorny.webp",
+    "vanishing": "platforms/green/vanishing.webp"
+  }
+}

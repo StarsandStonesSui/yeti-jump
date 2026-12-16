@@ -1,0 +1,15 @@
+# Keep line endings LF in the repository and in the working tree on every
+# platform. The fixtures and the spec are read by tooling on both.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.db binary
+*.woff2 binary
+*.ttf binary
+*.ico binary
+*.mp3 binary
+assets/raw/** filter=lfs diff=lfs merge=lfs -text
+# The owner's original music, tracked like the raw art: a development input,
+# heavier than anything the game is served. The loops the game plays live in
+# packages/client/public/music and are ordinary files, like the processed art.
+assets/music/** filter=lfs diff=lfs merge=lfs -text

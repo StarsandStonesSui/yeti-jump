@@ -1,0 +1,47 @@
+{
+  "band": 3,
+  "name": "Autumn Squall",
+  "fallbackBase": "#3E4436",
+  "accent": "#C9723A",
+  "platformSet": "arid",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "216849b26489/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "216849b26489/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "216849b26489/prop_umbrella.webp",
+      "metres": 1620,
+      "x": 280,
+      "width": 120,
+      "height": 140
+    },
+    {
+      "src": "216849b26489/prop_weathervane.webp",
+      "metres": 1780,
+      "x": 30,
+      "width": 100,
+      "height": 214
+    },
+    {
+      "src": "216849b26489/prop_crow.webp",
+      "metres": 1930,
+      "x": 290,
+      "width": 100,
+      "height": 150
+    }
+  ]
+}

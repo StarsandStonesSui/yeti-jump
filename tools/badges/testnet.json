@@ -1,0 +1,50 @@
+{
+  "network": "testnet",
+  "publishedAt": "2026-11-26T23:44:02.040Z",
+  "publisherAddress": "0xb0661b0437ee40d8313ddb0aecb0a5bc075c598ca85b8cf1f86a5d600c231992",
+  "eligibilityPublicKey": "4a610bbf63b88cb4de800631c44b5d0584eb4a5c3d6e5ce98d82979c831ee7f1",
+  "packageId": "0x9c250c8402bb4da260246891bb527ad4ab278a6fcc038fe8c42715e7f5d50280",
+  "registryId": "0xf841f79b4b303dc187464df3828197a45f65fb7e76a74adbe8c33362c84a02a0",
+  "adminCapId": "0x7492ec6b423d1774c1057d8d837bf139ebef9f2064bc0e9b10b9e72791bd93b9",
+  "publisherObjectId": "0xe71ac8d68351d74514563bb2f993fae40437d06c6d0f88e7d40dd0dda8739cd9",
+  "upgradeCapId": "0xbfe74bad44e620ffa7a700a1605824b291f09a2b5c6dd25a7cf4a288f1198eb1",
+  "upgradePolicy": "additive",
+  "displays": {
+    "climber": "0xc4cb87f7c91fdaf228db187466477a4c4d8cc39c412a1b1d9ddc318229b82baf",
+    "summit": "0x59402b15d88fe7e0922d0575fb8aa38f5417bd5ae5c748a2b27b6fbd307251f4"
+  },
+  "displayCaps": {
+    "climber": "0xb3b60473c9f92f50042add1a34d69997233fef1273ceec93eac4c3b7d5fbb821",
+    "summit": "0xba843bf417a8b5a0b7f00ea0d41aed9b2c01466444c4e095efbe2c6afbde6316"
+  },
+  "images": {
+    "climber": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ",
+    "summit": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc"
+  },
+  "digests": {
+    "publish": "9xMgEzQEJ8xzjY6HKZsjLDh8djLgyDmmCm5uDPDmn6cF",
+    "setup": "9vKKTMLp2nb7H26n5Fpo1F8CZSEg9K1z5T5yAtsMfwdZ",
+    "mintClimber": "CTTjx8LwZqEM8UFNxHRUCEt1V56oiHL9nJo9wBLz4NzG",
+    "mintSummit": "9niksxn8UcDB15Z2c3TFkjJBY3vTLzCyT6zD77Y5MGft",
+    "refusedClimber": "AE6ooeKxd7RphE3NMGQ2wn8WENxa6dsRqf72jmD5U7no",
+    "refusedSummit": "9zeGPwwS5sbCQ7tPGXCdv698uq4an9nmBKN3itutQVjS"
+  },
+  "costs": {
+    "publishDryRun": "1104830899",
+    "publish": "1104830899",
+    "publishComputation": "1051000000",
+    "publishStorage": "54818800",
+    "publishRebate": "987901",
+    "setup": "18260266",
+    "setupComputation": "1000000",
+    "setupStorage": "23917200",
+    "setupRebate": "6656934",
+    "mintClimber": "4085928",
+    "mintSummit": "2474887",
+    "refusedClimber": "1000328",
+    "refusedSummit": "1000328",
+    "walrusBothPicturesFrost": "32844546",
+    "testnetGasPrice": "1000",
+    "mainnetGasPrice": "100"
+  }
+}

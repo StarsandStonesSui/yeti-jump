@@ -1,0 +1,47 @@
+{
+  "band": 5,
+  "name": "Above the Storm",
+  "fallbackBase": "#3A4C5E",
+  "accent": "#F2E2C4",
+  "platformSet": "green",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "07d13e5c0870/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "07d13e5c0870/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "07d13e5c0870/prop_biplane.webp",
+      "metres": 2620,
+      "x": 260,
+      "width": 180,
+      "height": 118
+    },
+    {
+      "src": "07d13e5c0870/prop_geese.webp",
+      "metres": 2790,
+      "x": 30,
+      "width": 160,
+      "height": 73
+    },
+    {
+      "src": "07d13e5c0870/prop_glider.webp",
+      "metres": 2930,
+      "x": 250,
+      "width": 200,
+      "height": 118
+    }
+  ]
+}

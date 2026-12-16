@@ -1,0 +1,111 @@
+{
+  "network": "mainnet",
+  "rehearsal": false,
+  "ownerAddress": "0x8c8161446b9894aed7a40e7bcee14ce2878f311c1a7e32c7bca83074798d6df5",
+  "chainIdentifier": "4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S",
+  "buildDigest": "a916aec05587e09eac19673f53953e59790a1eb46630d4cb9e14df1fc2a7036b",
+  "eligibilityPublicKey": "76246381026165b6c49c95c3cdcdb46e5318effe78b508eb518a31d19d608c18",
+  "walrus": {
+    "epochs": 53,
+    "numShards": 1000,
+    "aggregator": "https://aggregator.walrus-mainnet.walrus.space",
+    "uploadRelay": "https://upload-relay.mainnet.walrus.space",
+    "maxTipMist": 10000000
+  },
+  "blobs": {
+    "climber": {
+      "blobId": "dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ",
+      "nonce": "OrhssAPZbH+i206mlL9iDDkiB6k9evcfGUxO58vrZtE=",
+      "size": 103280,
+      "blobObjectId": "0x073660131751692d475e10f200b93746cf9ff8a3c22a94a62d1f0f26acd88b5c",
+      "endEpoch": 98,
+      "expiresAt": "2028-12-12T15:00:04.744Z",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ"
+    },
+    "summit": {
+      "blobId": "sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc",
+      "nonce": "t02pA3oxEyGbUeaT6OmGgUcLftNTfcpIefTFm7VyCuo=",
+      "size": 85848,
+      "blobObjectId": "0x65a0243b836d8d8344d81642d9014b332bdb65609987a5f6f8862493e00d095c",
+      "endEpoch": 98,
+      "expiresAt": "2028-12-12T15:00:04.744Z",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc"
+    }
+  },
+  "upgradePolicy": "compatible",
+  "steps": {
+    "registerClimber": {
+      "state": "done",
+      "digest": "6pQ6y2HGAUP5eRKEH9RsRfDiZGhnotGhK5S9XEq4R8JP",
+      "cost": {
+        "computation": "100000",
+        "storage": "111742800",
+        "rebate": "109755823",
+        "net": "2086977"
+      },
+      "at": "2026-12-14T06:01:10.965Z"
+    },
+    "registerSummit": {
+      "state": "done",
+      "digest": "HEg3vpGYi4PZoNgXVdju7ytBZrWSBWKGfnTzrnkXNrtB",
+      "cost": {
+        "computation": "100000",
+        "storage": "111742800",
+        "rebate": "108767922",
+        "net": "3074878"
+      },
+      "at": "2026-12-14T06:01:32.945Z"
+    },
+    "certify": {
+      "state": "done",
+      "digest": "CGGAZcH4VkgPBKd11pvm8kBzP3JrQeKPNqFfLTYDyqm1",
+      "cost": {
+        "computation": "100000",
+        "storage": "5000800",
+        "rebate": "4939506",
+        "net": "161294"
+      },
+      "at": "2026-12-14T06:04:45.463Z"
+    },
+    "publish": {
+      "state": "done",
+      "digest": "2w539DfxV7TVJmVx44HFMaFGXLpS9JM1AoTrTg5A7Jhg",
+      "cost": {
+        "computation": "1050100000",
+        "storage": "57501600",
+        "rebate": "987901",
+        "net": "1106613699"
+      },
+      "at": "2026-12-14T06:05:06.239Z"
+    },
+    "setup": {
+      "state": "done",
+      "digest": "Cc3XZPyBmzUN3mLmHhoguSgFimhQhfjVZUD59T9UVkUP",
+      "cost": {
+        "computation": "100000",
+        "storage": "24966000",
+        "rebate": "7705629",
+        "net": "17360371"
+      },
+      "at": "2026-12-14T06:05:24.507Z"
+    }
+  },
+  "actions": [],
+  "images": {
+    "climber": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/dUu7q6NpK8IbURkRIgXIjhWNmCOfHTsDbF0Du1Pc0HQ",
+    "summit": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/sXsYTHpq7x7MpcZkyw-PCybu50VoQtoqx10RUEyZqGc"
+  },
+  "packageId": "0xc1fddf77794813a09d7ad7fc4c0f80c13768dadee4804da7a6568538ffd4afaf",
+  "registryId": "0x52f94691194c99acf53bd3262e43231fbd6da534e21b64dc01521630ebfb784b",
+  "adminCapId": "0x75340b51946c7dd99570536566798201a9a9696ea92b1ee7540d14bf42f0de32",
+  "publisherObjectId": "0xa4b670c3bccddae58a0006852cfee954ef4fd6a84d0abf698f72918e34ced398",
+  "upgradeCapId": "0x04cd561d403068ca9d531385acc813f286d478508725bd1c2972886eb0b89eb5",
+  "displays": {
+    "climber": "0xa6fd1734d25c165c561fc81d35595cf5702e0b3e455b21390159bf0d417fe107",
+    "summit": "0x7216f541d74fe48aba5230e1a5411e1ebf9c2271f21743555ec33162f2321da8"
+  },
+  "displayCaps": {
+    "climber": "0x971253e63bc2d5e913cad0c40d3767cfa0e1da8abf3dc0544fa7286375c2e398",
+    "summit": "0x764c78fba0b32773f069fadef1df4f189a54d7188b7d8c26d159a4af194118b9"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "scale": 2,
+  "weapons": [
+    {
+      "id": "agent_pistol",
+      "grip": {
+        "x": 18,
+        "y": 32,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "held": "agent_pistol/held.webp",
+        "icon": "agent_pistol/icon.webp",
+        "impact": "agent_pistol/impact.webp",
+        "muzzle": "agent_pistol/muzzle.webp",
+        "shot": "agent_pistol/shot.webp"
+      }
+    },
+    {
+      "id": "baguette",
+      "grip": {
+        "x": 12,
+        "y": 36,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "held": "baguette/held.webp",
+        "icon": "baguette/icon.webp",
+        "impact": "baguette/impact.webp",
+        "projectile": "baguette/projectile.webp"
+      }
+    },
+    {
+      "id": "balloon_animals",
+      "frames": {
+        "bird": "balloon_animals/bird.webp",
+        "bird_flap": "balloon_animals/bird_flap.webp",
+        "dog": "balloon_animals/dog.webp",
+        "dog_jump": "balloon_animals/dog_jump.webp",
+        "giraffe_body": "balloon_animals/giraffe_body.webp",
+        "giraffe_head": "balloon_animals/giraffe_head.webp",
+        "giraffe_neck": "balloon_animals/giraffe_neck.webp",
+        "icon": "balloon_animals/icon.webp",
+        "pop": "balloon_animals/pop.webp"
+      }
+    },
+    {
+      "id": "barrier",
+      "frames": {
+        "activate": "barrier/activate.webp",
+        "barrier_glass": "barrier/barrier_glass.webp",
+        "barrier_opaque": "barrier/barrier_opaque.webp",
+        "barrier_ring": "barrier/barrier_ring.webp",
+        "contact": "barrier/contact.webp",
+        "fading": "barrier/fading.webp",
+        "icon": "barrier/icon.webp"
+      }
+    },
+    {
+      "id": "crossbow",
+      "grip": {
+        "x": 13,
+        "y": 34,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "bolt": "crossbow/bolt.webp",
+        "held": "crossbow/held.webp",
+        "icon": "crossbow/icon.webp",
+        "impact": "crossbow/impact.webp",
+        "pickup": "crossbow/pickup.webp",
+        "unloaded": "crossbow/unloaded.webp"
+      }
+    },
+    {
+      "id": "flintlock",
+      "grip": {
+        "x": 11,
+        "y": 34,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "held": "flintlock/held.webp",
+        "icon": "flintlock/icon.webp",
+        "impact": "flintlock/impact.webp",
+        "muzzle_1": "flintlock/muzzle_1.webp",
+        "muzzle_2": "flintlock/muzzle_2.webp",
+        "shot": "flintlock/shot.webp"
+      }
+    },
+    {
+      "id": "ninja_stars",
+      "grip": {
+        "x": 9,
+        "y": 26,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "held": "ninja_stars/held.webp",
+        "icon": "ninja_stars/icon.webp",
+        "impact": "ninja_stars/impact.webp",
+        "projectile": "ninja_stars/projectile.webp",
+        "stuck": "ninja_stars/stuck.webp"
+      }
+    },
+    {
+      "id": "ray_gun",
+      "grip": {
+        "x": 12,
+        "y": 34,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "bolt": "ray_gun/bolt.webp",
+        "held": "ray_gun/held.webp",
+        "icon": "ray_gun/icon.webp",
+        "impact": "ray_gun/impact.webp",
+        "muzzle": "ray_gun/muzzle.webp",
+        "pickup": "ray_gun/pickup.webp",
+        "zap": "ray_gun/zap.webp"
+      }
+    },
+    {
+      "id": "snowball",
+      "grip": {
+        "x": 17,
+        "y": 40,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "held": "snowball/held.webp",
+        "icon": "snowball/icon.webp",
+        "impact": "snowball/impact.webp",
+        "projectile": "snowball/projectile.webp",
+        "stuck": "snowball/stuck.webp"
+      }
+    },
+    {
+      "id": "sword",
+      "grip": {
+        "x": 20,
+        "y": 39,
+        "canvas": [
+          40,
+          52
+        ]
+      },
+      "frames": {
+        "arc_end": "sword/arc_end.webp",
+        "arc_full": "sword/arc_full.webp",
+        "arc_start": "sword/arc_start.webp",
+        "held": "sword/held.webp",
+        "icon": "sword/icon.webp",
+        "impact": "sword/impact.webp"
+      }
+    },
+    {
+      "id": "tiny_witch",
+      "frames": {
+        "beam": "tiny_witch/beam.webp",
+        "cast": "tiny_witch/cast.webp",
+        "hover_1": "tiny_witch/hover_1.webp",
+        "hover_2": "tiny_witch/hover_2.webp",
+        "icon": "tiny_witch/icon.webp",
+        "pickup": "tiny_witch/pickup.webp",
+        "sparkle": "tiny_witch/sparkle.webp"
+      }
+    }
+  ]
+}

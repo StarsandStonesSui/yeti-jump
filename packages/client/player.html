@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A1C3B" />
+    <title>A climber — Yeti Jump</title>
+    <meta
+      name="description"
+      content="A Yeti Jump climber's profile: their best verified climbs, how many they have had verified, and the badges they are working towards."
+    />
+
+    <!--
+      A profile is a page about somebody else's wallet, so it carries the
+      section's share picture rather than one of its own: a link to it should
+      unfurl as Yeti Jump, which is what it is part of.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yeti Jump" />
+    <meta property="og:title" content="A climber — Yeti Jump" />
+    <meta
+      property="og:description"
+      content="Their best verified climbs in Yeti Jump, and the badges they are working towards."
+    />
+    <meta property="og:image" content="/brand/yeti/share-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+
+    <!-- Self-hosted, never from Google (ground rule 5). -->
+    <link
+      rel="preload"
+      href="/fonts/lilita-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/landing/yeti.css" />
+  </head>
+  <body data-edition="yeti">
+    <a class="skip" href="#top">Skip to the main content</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Main">
+        <a class="nav-home" href="/yeti">
+          <img class="nav-badge" src="/brand/yeti/badge.svg" alt="" width="46" height="48" />
+          <img
+            class="nav-logo"
+            src="/brand/yeti/logo-platform.svg"
+            alt="Yeti Jump"
+            width="160"
+            height="56"
+          />
+        </a>
+        <div class="nav-links">
+          <a href="/yeti#board">Leaderboard</a>
+          <a href="/">Cosmic Jump</a>
+          <!-- The same button, the same session (amendment 8.4). -->
+          <span class="wallet nav-wallet" id="wallet" hidden>
+            <a class="nav-profile" id="my-profile" hidden>My profile</a>
+            <button class="pill pill-ghost nav-connect" id="wallet-connect" type="button">
+              Connect wallet
+            </button>
+            <span
+              class="wallet-choices"
+              id="wallet-choices"
+              role="group"
+              aria-label="Choose a wallet"
+              hidden
+            ></span>
+            <span class="wallet-linked" id="wallet-linked" hidden>
+              <span class="wallet-address" id="wallet-address"></span>
+              <button class="link" id="wallet-disconnect" type="button">Disconnect</button>
+            </span>
+            <span class="wallet-status" id="wallet-status" role="status" hidden></span>
+          </span>
+          <a class="pill pill-gold nav-play" href="/yeti/play">Play Yeti Jump</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="profile-main" id="top">
+      <div class="shell">
+        <!--
+          Everything below is filled in by `yeti-player.ts` from one route,
+          `/v1/yeti/profile/:address`. The page holds no list of badges and no
+          names of its own: it draws the cabinet the server sends it, which is
+          how a slot a wallet has not earned is absent from the markup rather
+          than hidden in it (amendment 8.7.1).
+        -->
+        <p class="eyebrow">Yeti Jump climber</p>
+        <h1 class="profile-name" id="profile-name">Loading…</h1>
+        <p class="profile-address" id="profile-address"></p>
+        <p class="profile-status" id="profile-status" role="status" hidden></p>
+
+        <section class="profile-band" aria-labelledby="profile-climbs-heading">
+          <h2 class="heading small" id="profile-climbs-heading">Best climbs</h2>
+          <div class="board-panel" id="profile-runs-panel" hidden>
+            <table class="board-table">
+              <caption class="board-caption">
+                This wallet's highest verified climbs in Yeti Jump.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="board-rank">#</th>
+                  <th scope="col">Height</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Climber</th>
+                  <th scope="col" class="board-when">Climbed</th>
+                  <th scope="col">Replay</th>
+                </tr>
+              </thead>
+              <tbody id="profile-runs"></tbody>
+            </table>
+          </div>
+          <p class="profile-none" id="profile-none" hidden>
+            This wallet has not climbed Yeti Jump yet.
+          </p>
+        </section>
+
+        <section class="profile-band" aria-labelledby="profile-count-heading">
+          <h2 class="heading small" id="profile-count-heading">Verified climbs</h2>
+          <p class="profile-count"><span id="profile-count">0</span> verified</p>
+          <p class="profile-progress-line" id="profile-progress-line"></p>
+          <div class="profile-bar" id="profile-bar" hidden>
+            <span class="profile-bar-fill" id="profile-bar-fill"></span>
+          </div>
+        </section>
+
+        <section class="profile-band" aria-labelledby="profile-trophies-heading">
+          <h2 class="heading small" id="profile-trophies-heading">Trophy cabinet</h2>
+          <ul class="trophies" id="profile-trophies"></ul>
+          <!--
+            The owner's answer to open question 16, 30 November 2026. It sits
+            under the cabinet because that is where somebody is looking when
+            the question occurs to them. Static, and it names no badge.
+          -->
+          <!-- yeti:notice -->
+          <p class="testnet-note">
+            Yeti Jump is on <strong>Sui Testnet</strong> while we test it. Badges minted here
+            are test badges on a practice network: they cost nothing and they do not carry
+            over to the full release.
+          </p>
+          <!-- /yeti:notice -->
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <span class="footer-mark">
+          <img src="/brand/yeti/badge.svg" alt="" width="40" height="42" loading="lazy" />
+          <img
+            src="/brand/yeti/logo-platform.svg"
+            alt="Yeti Jump"
+            width="150"
+            height="53"
+            loading="lazy"
+          />
+        </span>
+        <p class="small">
+          © 2026 Cosmic Jump. Yeti Jump is a CLAY Hackathon collab. An independent game, not
+          affiliated with Mysten Labs or the Sui Foundation.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/yeti-player.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "_readme": "The only file you edit to change the links on the website. docs/PLAYTEST.md section 11 explains each line. Leave a setting as \"\" and the website shows that row as 'Link coming soon'; fill it in and the row becomes a real link. After any change, publish with: fly deploy",
+
+  "siteUrl": "https://cosmicjump.xyz",
+
+  "listOnSearchEngines": false,
+
+  "community": {
+    "x": "",
+    "discord": "",
+    "telegram": ""
+  },
+
+  "partnerEmail": ""
+}

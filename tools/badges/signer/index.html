@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="signer-token" content="__SIGNER_TOKEN__" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Yeti Jump badges: the signing page</title>
+    <style>
+      :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
+      body { margin: 0; background: #f4f1ec; color: #1d1a16; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+      .network { font-size: 34px; font-weight: 800; letter-spacing: 0.02em; padding: 14px 18px; border-radius: 12px; text-align: center; }
+      .network.mainnet { background: #a3122a; color: #fff; }
+      .network.testnet { background: #1d5fa3; color: #fff; }
+      .checks { list-style: none; padding: 0; margin: 16px 0; }
+      .checks li { padding: 4px 0; }
+      .checks .ok::before { content: "✓ "; color: #18794e; font-weight: 700; }
+      .checks .no::before { content: "✗ "; color: #a3122a; font-weight: 700; }
+      .card { background: #fff; border: 1px solid #d9d2c7; border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+      .card.done { opacity: 0.75; }
+      .card h2 { margin: 0 0 6px; font-size: 20px; }
+      .card .state { float: right; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+      .card dl { display: grid; grid-template-columns: 11em 1fr; gap: 4px 12px; margin: 10px 0; }
+      .card dt { font-weight: 600; }
+      .card dd { margin: 0; word-break: break-all; }
+      .card pre { white-space: pre-wrap; word-break: break-all; background: #f7f5f1; padding: 8px; border-radius: 8px; font-size: 13px; }
+      button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 0; background: #1d1a16; color: #fff; cursor: pointer; }
+      button[disabled] { background: #b9b2a8; cursor: not-allowed; }
+      input { font: inherit; padding: 8px; width: 100%; box-sizing: border-box; margin: 4px 0; }
+      .warn { color: #a3122a; font-weight: 600; }
+      .note { color: #5c554c; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="network" class="network">…</div>
+      <p class="note">
+        This page runs on your computer only. It never sees your recovery phrase or private key:
+        your wallet signs every transaction, and you approve each one there.
+      </p>
+      <div id="connect"></div>
+      <ul id="checks" class="checks"></ul>
+      <div id="steps"></div>
+      <div id="later"></div>
+    </main>
+    <script type="module" src="./page.ts"></script>
+  </body>
+</html>

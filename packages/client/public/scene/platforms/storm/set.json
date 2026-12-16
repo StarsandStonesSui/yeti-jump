@@ -1,0 +1,17 @@
+{
+  "set": "storm",
+  "anchorX": 9,
+  "anchorY": 12,
+  "sprites": {
+    "angled": "platforms/storm/angled.webp",
+    "breakable": "platforms/storm/breakable.webp",
+    "chunkFrames": "platforms/storm/chunks.json",
+    "chunks": "platforms/storm/chunks.webp",
+    "moving": "platforms/storm/moving.webp",
+    "solid": "platforms/storm/solid.webp",
+    "spring": "platforms/storm/spring.webp",
+    "static": "platforms/storm/static.webp",
+    "thorny": "platforms/storm/thorny.webp",
+    "vanishing": "platforms/storm/vanishing.webp"
+  }
+}

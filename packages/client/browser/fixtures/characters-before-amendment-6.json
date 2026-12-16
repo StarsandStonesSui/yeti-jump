@@ -1,0 +1,264 @@
+{
+  "canvas": {
+    "width": 80,
+    "height": 104
+  },
+  "scale": 2,
+  "box": {
+    "x": 12,
+    "y": 32,
+    "width": 56,
+    "height": 72
+  },
+  "characters": [
+    {
+      "id": "agent_human",
+      "name": "Agent Human",
+      "species": "human",
+      "faction": 5,
+      "artTop": 0,
+      "grips": {
+        "neutral": {
+          "x": 60,
+          "y": 68,
+          "angle": 0
+        },
+        "rising": {
+          "x": 55,
+          "y": 31,
+          "angle": 26
+        },
+        "falling": {
+          "x": 63,
+          "y": 60,
+          "angle": 46
+        },
+        "hit": {
+          "x": 67,
+          "y": 70,
+          "angle": 30
+        }
+      },
+      "poses": {
+        "attack": "agent_human/attack.webp",
+        "falling": "agent_human/falling.webp",
+        "hit": "agent_human/hit.webp",
+        "neutral": "agent_human/neutral.webp",
+        "rising": "agent_human/rising.webp",
+        "summit": "agent_human/summit.webp"
+      }
+    },
+    {
+      "id": "clown_tree",
+      "name": "Clown Tree",
+      "species": "tree",
+      "faction": 6,
+      "artTop": 0,
+      "grips": {
+        "neutral": {
+          "x": 62,
+          "y": 64,
+          "angle": 0
+        },
+        "rising": {
+          "x": 57,
+          "y": 43,
+          "angle": 26
+        },
+        "falling": {
+          "x": 60,
+          "y": 50,
+          "angle": 44
+        },
+        "hit": {
+          "x": 64,
+          "y": 58,
+          "angle": 30
+        }
+      },
+      "poses": {
+        "attack": "clown_tree/attack.webp",
+        "falling": "clown_tree/falling.webp",
+        "hit": "clown_tree/hit.webp",
+        "neutral": "clown_tree/neutral.webp",
+        "rising": "clown_tree/rising.webp",
+        "summit": "clown_tree/summit.webp"
+      }
+    },
+    {
+      "id": "knight_robot",
+      "name": "Knight Robot",
+      "species": "robot",
+      "faction": 4,
+      "artTop": 0,
+      "grips": {
+        "neutral": {
+          "x": 68,
+          "y": 71,
+          "angle": 0
+        },
+        "rising": {
+          "x": 58,
+          "y": 38,
+          "angle": 26
+        },
+        "falling": {
+          "x": 64,
+          "y": 62,
+          "angle": 44
+        },
+        "hit": {
+          "x": 66,
+          "y": 70,
+          "angle": 30
+        }
+      },
+      "poses": {
+        "attack": "knight_robot/attack.webp",
+        "falling": "knight_robot/falling.webp",
+        "hit": "knight_robot/hit.webp",
+        "neutral": "knight_robot/neutral.webp",
+        "rising": "knight_robot/rising.webp",
+        "summit": "knight_robot/summit.webp"
+      }
+    },
+    {
+      "id": "millhouse",
+      "name": "Millhouse",
+      "species": "human",
+      "faction": 7,
+      "artTop": 0,
+      "grips": {},
+      "poses": {
+        "attack_1": "millhouse/attack_1.webp",
+        "attack_2": "millhouse/attack_2.webp",
+        "falling": "millhouse/falling.webp",
+        "hit": "millhouse/hit.webp",
+        "neutral": "millhouse/neutral.webp",
+        "rising": "millhouse/rising.webp",
+        "summit": "millhouse/summit.webp"
+      }
+    },
+    {
+      "id": "monk_yeti",
+      "name": "Monk Yeti",
+      "species": "yeti",
+      "faction": 3,
+      "artTop": 3,
+      "grips": {
+        "neutral": {
+          "x": 64,
+          "y": 69,
+          "angle": 0
+        },
+        "rising": {
+          "x": 59,
+          "y": 29,
+          "angle": 28
+        },
+        "falling": {
+          "x": 64,
+          "y": 29,
+          "angle": 40
+        },
+        "hit": {
+          "x": 62,
+          "y": 65,
+          "angle": 24
+        }
+      },
+      "poses": {
+        "attack": "monk_yeti/attack.webp",
+        "falling": "monk_yeti/falling.webp",
+        "hit": "monk_yeti/hit.webp",
+        "neutral": "monk_yeti/neutral.webp",
+        "rising": "monk_yeti/rising.webp",
+        "summit": "monk_yeti/summit.webp"
+      }
+    },
+    {
+      "id": "ninja_frog",
+      "name": "Ninja Frog",
+      "species": "frog",
+      "faction": 1,
+      "artTop": 0,
+      "grips": {
+        "neutral": {
+          "x": 62,
+          "y": 70,
+          "angle": 0
+        },
+        "rising": {
+          "x": 57,
+          "y": 14,
+          "angle": 28
+        },
+        "falling": {
+          "x": 62,
+          "y": 59,
+          "angle": 48
+        },
+        "hit": {
+          "x": 64,
+          "y": 46,
+          "angle": 38
+        }
+      },
+      "poses": {
+        "attack": "ninja_frog/attack.webp",
+        "falling": "ninja_frog/falling.webp",
+        "hit": "ninja_frog/hit.webp",
+        "neutral": "ninja_frog/neutral.webp",
+        "rising": "ninja_frog/rising.webp",
+        "summit": "ninja_frog/summit.webp"
+      }
+    },
+    {
+      "id": "pirate_kangaroo",
+      "name": "Pirate Kangaroo",
+      "species": "kangaroo",
+      "faction": 2,
+      "artTop": 0,
+      "grips": {
+        "neutral": {
+          "x": 60,
+          "y": 57,
+          "angle": 0
+        },
+        "rising": {
+          "x": 56,
+          "y": 31,
+          "angle": 28
+        },
+        "falling": {
+          "x": 64,
+          "y": 44,
+          "angle": 48
+        },
+        "hit": {
+          "x": 62,
+          "y": 42,
+          "angle": 34
+        }
+      },
+      "poses": {
+        "attack": "pirate_kangaroo/attack.webp",
+        "falling": "pirate_kangaroo/falling.webp",
+        "hit": "pirate_kangaroo/hit.webp",
+        "neutral": "pirate_kangaroo/neutral.webp",
+        "rising": "pirate_kangaroo/rising.webp",
+        "summit": "pirate_kangaroo/summit.webp"
+      }
+    },
+    {
+      "id": "tv_head",
+      "name": "TV Head",
+      "species": "",
+      "faction": 0,
+      "artTop": 0,
+      "poses": {
+        "neutral": "tv_head/neutral.webp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@cosmic-jump/assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only asset pipeline (amendment 3). Never a runtime dependency.",
+  "devDependencies": {
+    "@cosmic-jump/bands": "workspace:*",
+    "sharp": "^0.35.4",
+    "@cosmic-jump/core": "workspace:*",
+    "@cosmic-jump/shared": "workspace:*"
+  }
+}

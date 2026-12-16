@@ -1,0 +1,12 @@
+{
+  "name": "@cosmic-jump/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@cosmic-jump/core": "workspace:*"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "band": 6,
+  "name": "First Frost",
+  "fallbackBase": "#2A3A42",
+  "accent": "#A8DCE8",
+  "platformSet": "ice",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "25c5805841e5/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "25c5805841e5/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "25c5805841e5/prop_gondola.webp",
+      "metres": 3130,
+      "x": 270,
+      "width": 140,
+      "height": 155
+    },
+    {
+      "src": "25c5805841e5/prop_snowy_owl.webp",
+      "metres": 3300,
+      "x": 24,
+      "width": 100,
+      "height": 184
+    },
+    {
+      "src": "25c5805841e5/prop_ice_axe.webp",
+      "metres": 3440,
+      "x": 296,
+      "width": 90,
+      "height": 160
+    }
+  ]
+}

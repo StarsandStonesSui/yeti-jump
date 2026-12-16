@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A1C3B" />
+    <title>Yeti Jump — Lofi the Yeti climbs</title>
+    <meta
+      name="description"
+      content="Yeti Jump is Cosmic Jump's CLAY Hackathon climb: Lofi the Yeti, a pocket full of snowballs, and a brand-new column every run. Its own leaderboard, the same verified climbs."
+    />
+
+    <!--
+      The link preview (amendment 6, decision D). The hackathon section has a
+      share picture of its own - Lofi and the Yeti Jump wordmark - because a
+      link to it that unfurled as Cosmic Jump would be the wrong game. The
+      absolute address it needs comes from site.settings.json, which the
+      build writes in here; see vite.config.ts.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yeti Jump" />
+    <meta property="og:title" content="Yeti Jump — Lofi the Yeti climbs" />
+    <meta
+      property="og:description"
+      content="The CLAY Hackathon climb: Lofi the Yeti, snowballs, and a brand-new column every run."
+    />
+    <meta property="og:image" content="/brand/yeti/share-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+
+    <!-- Self-hosted, never from Google (ground rule 5). -->
+    <link
+      rel="preload"
+      href="/fonts/lilita-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/landing/yeti.css" />
+  </head>
+  <body data-edition="yeti">
+    <a class="skip" href="#top">Skip to the main content</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Main">
+        <a class="nav-home" href="#top">
+          <img class="nav-badge" src="/brand/yeti/badge.svg" alt="" width="46" height="48" />
+          <img
+            class="nav-logo"
+            src="/brand/yeti/logo-platform.svg"
+            alt="Yeti Jump"
+            width="160"
+            height="56"
+          />
+        </a>
+        <div class="nav-links">
+          <a href="#lofi">Lofi</a>
+          <a href="#how">How it plays</a>
+          <a href="#board">Leaderboard</a>
+          <a href="/">Cosmic Jump</a>
+          <!--
+            Connect wallet, sharing the game's session (amendment 8.4).
+
+            The same button the game's start screen has, in session mode:
+            connect here, press Play, and the game already knows. Hidden
+            outright unless the server has the session routes, so a server
+            built before Y1 shows the header it has always shown. Reading this
+            page - the board included - needs no wallet at all (§8.1.5);
+            climbing does.
+          -->
+          <span class="wallet nav-wallet" id="wallet" hidden>
+            <a class="nav-profile" id="my-profile" hidden>My profile</a>
+            <button class="pill pill-ghost nav-connect" id="wallet-connect" type="button">
+              Connect wallet
+            </button>
+            <span
+              class="wallet-choices"
+              id="wallet-choices"
+              role="group"
+              aria-label="Choose a wallet"
+              hidden
+            ></span>
+            <span class="wallet-linked" id="wallet-linked" hidden>
+              <span class="wallet-address" id="wallet-address"></span>
+              <button class="link" id="wallet-disconnect" type="button">Disconnect</button>
+            </span>
+            <span class="wallet-status" id="wallet-status" role="status" hidden></span>
+          </span>
+          <a class="pill pill-gold nav-play" href="/yeti/play">Play Yeti Jump</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero" id="top">
+        <div class="hero-wash">
+          <div class="shell hero-grid">
+            <div class="hero-words">
+              <p class="tag">Built for the CLAY Hackathon</p>
+              <h1 class="hero-title">
+                <img
+                  src="/brand/yeti/logo-bounce.svg"
+                  alt="Yeti Jump"
+                  width="285"
+                  height="213"
+                  fetchpriority="high"
+                />
+              </h1>
+              <p class="hero-line">Lofi the Yeti x Sui.</p>
+              <p class="hero-text">
+                The same climbing game, with one climber and one weapon: Lofi the Yeti,
+                and a snowball he throws at anything in the way. Every run builds a
+                brand-new column nobody has seen before. Yeti Jump keeps its own
+                leaderboard, so the climb here is its own contest.
+              </p>
+              <div class="hero-buttons" id="play">
+                <a class="pill pill-gold pill-big" href="/yeti/play">Play Yeti Jump</a>
+                <a class="pill pill-ghost pill-big" href="/">See Cosmic Jump</a>
+              </div>
+              <p class="hero-note">
+                No invite code needed — Yeti Jump is open to everyone. Connect a Sui
+                wallet to climb: it is free, it costs no gas, and the leaderboard below is
+                open to everyone whether you have one or not.
+              </p>
+            </div>
+
+            <div class="collage" aria-hidden="true">
+              <img
+                class="collage-climber"
+                src="/landing/yeti-climber.webp"
+                alt=""
+                width="278"
+                height="440"
+              />
+              <span class="collage-trail"></span>
+              <img class="collage-ledge" src="/landing/platform.webp" alt="" width="600" height="162" />
+              <img
+                class="collage-ledge-left"
+                src="/landing/platform.webp"
+                alt=""
+                width="600"
+                height="162"
+              />
+              <img
+                class="collage-ledge-right"
+                src="/landing/platform.webp"
+                alt=""
+                width="600"
+                height="162"
+              />
+              <img
+                class="collage-spring"
+                src="/landing/platform-spring.webp"
+                alt=""
+                width="160"
+                height="214"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------ Lofi -->
+      <section class="band shaded" id="lofi">
+        <div class="shell">
+          <p class="eyebrow">The climber</p>
+          <h2 class="heading">One yeti, one snowball</h2>
+          <p class="lede">
+            Lofi is the only climber in Yeti Jump, and the snowball is the only weapon he
+            carries. Press fire and he throws; the shot finds the nearest enemy by itself.
+          </p>
+          <ul class="climbers">
+            <li class="climber">
+              <div class="climber-stand">
+                <img
+                  src="/landing/climber-lofi-the-yeti.webp"
+                  alt="Lofi the Yeti"
+                  width="293"
+                  height="440"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Lofi the Yeti</h3>
+              <p><span class="faction">Lofi</span> · Snowball</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img
+                  src="/landing/weapon-snowball.webp"
+                  alt="A snowball wearing Lofi's scarf"
+                  width="180"
+                  height="180"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>The snowball</h3>
+              <p>Fast, light and always ready. One every third of a second.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------- how it plays -->
+      <section class="band" id="how">
+        <div class="shell">
+          <p class="eyebrow">How it plays</p>
+          <h2 class="heading">Easy to pick up. Hard to put down.</h2>
+          <div class="cards three">
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10 46h36" />
+                  <path d="M28 38V12" />
+                  <path d="M18 20l10-10 10 10" />
+                </g>
+              </svg>
+              <h3>Bounce</h3>
+              <p>
+                Hold left or right to steer and bounce from platform to platform. Springs
+                launch you, moving platforms slide, and some crumble the moment you touch
+                them.
+              </p>
+            </article>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="28" cy="28" r="16" />
+                  <circle cx="28" cy="28" r="5" />
+                  <path d="M28 4v8M28 44v8M4 28h8M44 28h8" />
+                </g>
+              </svg>
+              <h3>Throw</h3>
+              <p>
+                One button throws a snowball, and it locks on to the nearest enemy by
+                itself. Walruses lounge on platforms, Squids reach out with a tentacle,
+                and Robots wind up a punch.
+              </p>
+            </article>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 48l14-16 10 8 16-26" />
+                  <path d="M38 14h10v10" />
+                </g>
+              </svg>
+              <h3>Climb</h3>
+              <p>
+                Every run is a column built just for that climb, so there is no route to
+                learn by heart. The sky keeps changing the higher you go. How high is the
+                top? Climb and find out.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------- leaderboard -->
+      <section class="band shaded" id="board">
+        <div class="shell">
+          <p class="eyebrow">Leaderboard</p>
+          <h2 class="heading">Yeti Jump keeps its own table</h2>
+          <p class="lede">
+            The highest verified climb by each wallet. Tap a climber to see their
+            profile.
+          </p>
+
+          <!--
+            The board itself (amendment 8.4), and the line that stands in for it
+            where there is no JavaScript (Phase 3J, decision E). The board's
+            markup is served hidden and `yeti-board.ts` swaps the two round, so
+            a reader with no script gets a sentence rather than an empty table,
+            and the page still reads as finished HTML.
+          -->
+          <p class="board-fallback" id="board-fallback">
+            The top twenty climbs are listed here. The same board is inside the game,
+            on its start screen.
+          </p>
+
+          <div class="board" id="board-live" hidden>
+            <div class="board-tabs" id="board-tabs" role="tablist" aria-label="Which board">
+              <button
+                class="board-tab"
+                id="board-tab-all"
+                type="button"
+                role="tab"
+                aria-controls="board-panel-all"
+                aria-selected="true"
+                tabindex="0"
+              >
+                All time
+              </button>
+              <button
+                class="board-tab"
+                id="board-tab-month"
+                type="button"
+                role="tab"
+                aria-controls="board-panel-month"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                This month
+              </button>
+              <button
+                class="board-tab"
+                id="board-tab-day"
+                type="button"
+                role="tab"
+                aria-controls="board-panel-day"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Today
+              </button>
+            </div>
+            <p class="board-status" id="board-status" role="status" hidden></p>
+            <div
+              class="board-panel"
+              id="board-panel-all"
+              role="tabpanel"
+              aria-labelledby="board-tab-all"
+              tabindex="0"
+            >
+              <table class="board-table">
+                <caption class="board-caption">
+                  The highest verified climb by each wallet, all time. The top twenty.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="board-rank">#</th>
+                    <th scope="col">Climber</th>
+                    <th scope="col">Height</th>
+                    <th scope="col">Time</th>
+                    <th scope="col" class="board-when">Climbed</th>
+                  </tr>
+                </thead>
+                <tbody id="board-rows-all"></tbody>
+              </table>
+              <p class="board-note" id="board-note-all" hidden></p>
+            </div>
+            <div
+              class="board-panel"
+              id="board-panel-month"
+              role="tabpanel"
+              aria-labelledby="board-tab-month"
+              tabindex="0"
+              hidden
+            >
+              <table class="board-table">
+                <caption class="board-caption">
+                  The highest verified climb by each wallet this month. The top twenty.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="board-rank">#</th>
+                    <th scope="col">Climber</th>
+                    <th scope="col">Height</th>
+                    <th scope="col">Time</th>
+                    <th scope="col" class="board-when">Climbed</th>
+                  </tr>
+                </thead>
+                <tbody id="board-rows-month"></tbody>
+              </table>
+              <p class="board-note" id="board-note-month" hidden></p>
+            </div>
+            <div
+              class="board-panel"
+              id="board-panel-day"
+              role="tabpanel"
+              aria-labelledby="board-tab-day"
+              tabindex="0"
+              hidden
+            >
+              <table class="board-table">
+                <caption class="board-caption">
+                  The highest verified climb by each wallet today. The top twenty.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="board-rank">#</th>
+                    <th scope="col">Climber</th>
+                    <th scope="col">Height</th>
+                    <th scope="col">Time</th>
+                    <th scope="col" class="board-when">Climbed</th>
+                  </tr>
+                </thead>
+                <tbody id="board-rows-day"></tbody>
+              </table>
+              <p class="board-note" id="board-note-day" hidden></p>
+            </div>
+          </div>
+
+          <div class="cards three">
+            <article class="card">
+              <h3>A separate contest</h3>
+              <p>
+                Yeti Jump runs are ranked against each other and nothing else. Cosmic Jump's
+                daily and monthly boards are untouched, and neither climb appears on the
+                other's table.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Every climb is checked</h3>
+              <p>
+                Your phone never sends a score. It sends the climb itself, and the server
+                plays it back move by move under the same rules. If the replay does not
+                match, the score does not count.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Watch any climb back</h3>
+              <p>
+                Every verified run can be replayed from the board, so the best climbs can
+                be studied and shared.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------- the collab -->
+      <section class="band" id="hackathon">
+        <div class="shell together">
+          <div class="collabs">
+            <p class="eyebrow dark">The collab</p>
+            <h2 class="heading small">Lofi the Yeti x Sui</h2>
+            <p>
+              Yeti Jump was built for the CLAY Hackathon. It is a section of Cosmic Jump
+              rather than a different game: the same column, the same rules, the same
+              verified climbs, with Lofi's cast and Lofi's colours.
+            </p>
+            <p>
+              Running a community on Sui and want a climb of your own? That is what this
+              section is a working example of.
+            </p>
+            <!--
+              The owner's answer to open question 16, 30 November 2026: say now,
+              while Y2 is live, that these are test badges. Somebody who mints
+              in December and finds out in January that it was a rehearsal has
+              a fair complaint (amendment 8 §8.9 resets the runs at the Mainnet
+              launch and carries nothing over).
+
+              It is a static line in the markup and it names no badge, so it
+              says nothing the secret one would mind (§8.7.1).
+            -->
+            <!--
+              Y3 (amendment 8 §8.9.5): the server replaces everything between
+              these two markers with the Mainnet line when Yeti Jump is on
+              Mainnet, and adds the badges' description at yeti:badges once the
+              reveal has happened (§8.9.8). Keep the markers exactly as they are.
+            -->
+            <!-- yeti:notice -->
+            <p class="testnet-note">
+              <strong>Yeti Jump is on Sui Testnet while we test it.</strong> Badges minted
+              here are test badges on a practice network: they cost nothing, they are
+              yours to keep, and they do not carry over to the full release.
+            </p>
+            <!-- /yeti:notice -->
+            <!-- yeti:badges -->
+          </div>
+
+          <div class="card join">
+            <p class="eyebrow">Also here</p>
+            <h2 class="heading small">Cosmic Jump</h2>
+            <p>
+              Seven more climbers, two more climbs and the leaderboards they have been
+              racing on since the beta opened.
+            </p>
+            <p>
+              <a class="pill pill-ghost" href="/">Go to Cosmic Jump</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <span class="footer-mark">
+          <img src="/brand/yeti/badge.svg" alt="" width="40" height="42" loading="lazy" />
+          <img
+            src="/brand/yeti/logo-platform.svg"
+            alt="Yeti Jump"
+            width="150"
+            height="53"
+            loading="lazy"
+          />
+        </span>
+        <p class="small">
+          © 2026 Cosmic Jump. Yeti Jump is a CLAY Hackathon collab. An independent game, not
+          affiliated with Mysten Labs or the Sui Foundation.
+          <a href="https://github.com/StarsandStonesSui/yeti-jump" data-source-link>Source code</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/landing.ts"></script>
+    <!--
+      The board and the header's Connect wallet (amendment 8.4), in a module of
+      their own, imported by this page and by no other: Cosmic Jump's landing
+      page carries none of it.
+    -->
+    <script type="module" src="/src/landing/yeti-board.ts"></script>
+  </body>
+</html>

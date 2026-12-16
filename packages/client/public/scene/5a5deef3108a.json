@@ -1,0 +1,47 @@
+{
+  "band": 9,
+  "name": "Aurora",
+  "fallbackBase": "#0E0B1C",
+  "accent": "#5CE8B0",
+  "platformSet": "ice",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "5a5deef3108a/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "5a5deef3108a/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "5a5deef3108a/prop_satellite.webp",
+      "metres": 4620,
+      "x": 270,
+      "width": 150,
+      "height": 101
+    },
+    {
+      "src": "5a5deef3108a/prop_comet.webp",
+      "metres": 4790,
+      "x": 20,
+      "width": 180,
+      "height": 151
+    },
+    {
+      "src": "5a5deef3108a/prop_ringed_planet.webp",
+      "metres": 4920,
+      "x": 290,
+      "width": 100,
+      "height": 66
+    }
+  ]
+}

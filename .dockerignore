@@ -1,0 +1,67 @@
+# What is not sent to the builder (Phase 3H).
+#
+# Everything here is either rebuilt in the image, or has no business on a
+# server. Keeping it out makes the upload small - the raw art alone is most of
+# the repository - and keeps a local database and a local .env off the
+# internet by construction.
+
+node_modules
+**/node_modules
+
+# Built in the image, by `pnpm build:client`.
+packages/client/dist
+packages/client/dist-test
+packages/client/dist-admin
+
+# The local leaderboard, and its write-ahead log. Production has its own, on
+# the mounted volume.
+data
+
+# The asset pipeline's input and its cache. The game is served the processed
+# art under packages/client/public, which is in the repository; the raw art is
+# a development input and weighs far more than the game.
+assets/raw
+tools/assets/.cache
+
+# The owner's original two-minute music. The game is served the cut loops
+# under packages/client/public/music, which is in the repository; the sources
+# are a development input and weigh half again as much.
+assets/music
+
+# Test and report output.
+test-results
+**/test-results
+playwright-report
+**/playwright-report
+blob-report
+.playwright
+artifacts
+
+# History, editor and session scratch.
+.git
+.gitignore
+.github
+.vscode
+.idea
+.DS_Store
+Claude outputs
+
+# Nothing secret is in the repository (ground rule 3); this is so that a local
+# file nobody meant to commit cannot reach the image either.
+.env
+.env.*
+*.pem
+*.key
+
+# The four Sui keys, by name, because none of them ends in .key and the
+# pattern above would miss every one (Phase 4 ground rule 3, amendment 8
+# §8.8.14). They are git-ignored as well; this is the second lock.
+.sui-server-key
+.sui-publisher-key
+.yeti-badge-key
+.yeti-test-key
+.yeti-badge-key-mainnet
+
+# Y3 (amendment 8 §8.9.3): the signing page runs on the owner's computer and
+# nowhere else. It is never in the server's image.
+tools/badges/signer/

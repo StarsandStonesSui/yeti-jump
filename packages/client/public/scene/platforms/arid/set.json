@@ -1,0 +1,17 @@
+{
+  "set": "arid",
+  "anchorX": 9,
+  "anchorY": 12,
+  "sprites": {
+    "angled": "platforms/arid/angled.webp",
+    "breakable": "platforms/arid/breakable.webp",
+    "chunkFrames": "platforms/arid/chunks.json",
+    "chunks": "platforms/arid/chunks.webp",
+    "moving": "platforms/arid/moving.webp",
+    "solid": "platforms/arid/solid.webp",
+    "spring": "platforms/arid/spring.webp",
+    "static": "platforms/arid/static.webp",
+    "thorny": "platforms/arid/thorny.webp",
+    "vanishing": "platforms/arid/vanishing.webp"
+  }
+}

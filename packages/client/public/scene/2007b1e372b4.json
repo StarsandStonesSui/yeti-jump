@@ -1,0 +1,47 @@
+{
+  "band": 0,
+  "name": "Dawn Meadow",
+  "fallbackBase": "#4A5038",
+  "accent": "#E8C36A",
+  "platformSet": "green",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "2007b1e372b4/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "2007b1e372b4/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "2007b1e372b4/prop_balloon.webp",
+      "metres": 260,
+      "x": 48,
+      "width": 73,
+      "height": 104
+    },
+    {
+      "src": "2007b1e372b4/prop_kite.webp",
+      "metres": 130,
+      "x": 282,
+      "width": 140,
+      "height": 149
+    },
+    {
+      "src": "2007b1e372b4/prop_owl.webp",
+      "metres": 420,
+      "x": 20,
+      "width": 100,
+      "height": 138
+    }
+  ]
+}

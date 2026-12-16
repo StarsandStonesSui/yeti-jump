@@ -1,0 +1,47 @@
+{
+  "band": 1,
+  "name": "High Summer",
+  "fallbackBase": "#5A5226",
+  "accent": "#FFD98A",
+  "platformSet": "green",
+  "layers": [
+    {
+      "id": "sky",
+      "src": "60f4b8f5bd04/sky.webp",
+      "parallax": 0,
+      "tile": false
+    },
+    {
+      "id": "fore",
+      "src": "60f4b8f5bd04/fore.webp",
+      "parallax": 1.15,
+      "tile": true,
+      "tileHeight": 768,
+      "opacity": 0.85,
+      "drawOverPlayer": true
+    }
+  ],
+  "props": [
+    {
+      "src": "60f4b8f5bd04/prop_beehive.webp",
+      "metres": 640,
+      "x": 24,
+      "width": 110,
+      "height": 113
+    },
+    {
+      "src": "60f4b8f5bd04/prop_paper_plane.webp",
+      "metres": 800,
+      "x": 280,
+      "width": 120,
+      "height": 80
+    },
+    {
+      "src": "60f4b8f5bd04/prop_sun_hat.webp",
+      "metres": 930,
+      "x": 40,
+      "width": 110,
+      "height": 79
+    }
+  ]
+}

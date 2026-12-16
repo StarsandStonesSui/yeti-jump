@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0D1230" />
+    <title>Cosmic Jump — bounce, blast, climb higher</title>
+    <meta
+      name="description"
+      content="A cartoon climbing game where every run is a brand-new column nobody has seen before. Pick your climber, grab power-ups, blast whatever stands in your way."
+    />
+
+    <!--
+      The link preview on X, Discord and messaging apps (Phase 3J, decision
+      C). The picture is the brand kit's, served from this site; the absolute
+      address it needs comes from site.settings.json, which the build writes
+      in here - see vite.config.ts.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cosmic Jump" />
+    <meta property="og:title" content="Cosmic Jump — bounce, blast, climb higher" />
+    <meta
+      property="og:description"
+      content="A cartoon climbing game where every run is a brand-new column nobody has seen before."
+    />
+    <meta property="og:image" content="/brand/share-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+
+    <!-- Self-hosted, never from Google (ground rule 5). The display face is
+         what the headings are set in, so it is fetched first. -->
+    <link
+      rel="preload"
+      href="/fonts/lilita-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./src/landing/landing.css" />
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to the main content</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Main">
+        <a class="nav-home" href="#top">
+          <img class="nav-badge" src="/brand/badge.svg" alt="" width="46" height="48" />
+          <img class="nav-logo" src="/brand/logo-platform.svg" alt="Cosmic Jump" width="160" height="56" />
+        </a>
+        <div class="nav-links">
+          <a href="#how">How it plays</a>
+          <a href="#characters">Characters</a>
+          <a href="#yeti-jump">Yeti Jump</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#community">Community</a>
+          <a class="pill pill-gold nav-play" href="/play">Play the beta</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero" id="top">
+        <div class="hero-wash">
+          <div class="shell hero-grid">
+            <div class="hero-words">
+              <p class="tag">Invite-only beta is live</p>
+              <h1 class="hero-title">
+                <img
+                  src="/brand/logo-bounce.svg"
+                  alt="Cosmic Jump"
+                  width="285"
+                  height="213"
+                  fetchpriority="high"
+                />
+              </h1>
+              <p class="hero-line">Bounce. Blast. Climb higher.</p>
+              <p class="hero-text">
+                A cartoon climbing game where every run is a brand-new column nobody has
+                seen before. Pick your climber, grab power-ups, blast whatever stands in
+                your way, and find out how high you can go.
+              </p>
+              <div class="hero-buttons" id="play">
+                <a class="pill pill-gold pill-big" href="/play">Play the beta</a>
+                <a class="pill pill-ghost pill-big" href="#community">Join the community</a>
+              </div>
+              <p class="hero-note">
+                During the beta you need an invite code to climb. Ask in the community to
+                get one.
+              </p>
+            </div>
+
+            <div class="collage" aria-hidden="true">
+              <img class="collage-rocket" src="/landing/powerup-rocket.webp" alt="" width="170" height="180" />
+              <img class="collage-bubble" src="/landing/powerup-bubble.webp" alt="" width="179" height="180" />
+              <img class="collage-halo" src="/landing/powerup-halo.webp" alt="" width="275" height="180" />
+              <img class="collage-climber" src="/landing/hero-climber.webp" alt="" width="228" height="440" />
+              <span class="collage-trail"></span>
+              <img class="collage-ledge" src="/landing/platform.webp" alt="" width="600" height="162" />
+              <img class="collage-ledge-left" src="/landing/platform.webp" alt="" width="600" height="162" />
+              <img class="collage-walrus" src="/landing/enemy-walrus.webp" alt="" width="313" height="360" />
+              <img class="collage-ledge-right" src="/landing/platform.webp" alt="" width="600" height="162" />
+              <img class="collage-spring" src="/landing/platform-spring.webp" alt="" width="160" height="214" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------- how it plays -->
+      <section class="band" id="how">
+        <div class="shell">
+          <p class="eyebrow">How it plays</p>
+          <h2 class="heading">Easy to pick up. Hard to put down.</h2>
+          <div class="cards three">
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 46h36" />
+                  <path d="M28 38V12" />
+                  <path d="M18 20l10-10 10 10" />
+                </g>
+              </svg>
+              <h3>Bounce</h3>
+              <p>
+                Hold left or right to steer and bounce from platform to platform. Springs
+                launch you, moving platforms slide, and some crumble the moment you touch
+                them.
+              </p>
+            </article>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="28" cy="28" r="16" />
+                  <circle cx="28" cy="28" r="5" />
+                  <path d="M28 4v8M28 44v8M4 28h8M44 28h8" />
+                </g>
+              </svg>
+              <h3>Blast</h3>
+              <p>
+                One button fires. Your shots lock on to the nearest enemy, and every
+                faction fights its own way, from ninja stars to a flying baguette.
+              </p>
+            </article>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 48l14-16 10 8 16-26" />
+                  <path d="M38 14h10v10" />
+                </g>
+              </svg>
+              <h3>Climb</h3>
+              <p>
+                Every run is a column built just for that climb, so there is no route to
+                learn by heart. The sky keeps changing the higher you go. How high is the
+                top? Climb and find out.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ characters -->
+      <section class="band shaded" id="characters">
+        <div class="shell">
+          <p class="eyebrow">Characters</p>
+          <h2 class="heading">Pick your climber</h2>
+          <p class="lede">
+            Seven climbers, seven factions, seven ways to clear the sky. Each one carries
+            its faction's weapon.
+          </p>
+          <ul class="climbers">
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-ninja-frog.webp" alt="Ninja Frog" width="283" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Ninja Frog</h3>
+              <p><span class="faction">Ninja</span> · Ninja Stars</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-pirate-kangaroo.webp" alt="Pirate Kangaroo" width="215" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Pirate Kangaroo</h3>
+              <p><span class="faction">Pirate</span> · Flintlock Pistol</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-monk-yeti.webp" alt="Monk Yeti" width="310" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Monk Yeti</h3>
+              <p><span class="faction">Monk</span> · Meditation Barrier</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-knight-robot.webp" alt="Knight Robot" width="277" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Knight Robot</h3>
+              <p><span class="faction">Knight</span> · Two-handed Sword</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-agent-human.webp" alt="Agent Human" width="190" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Agent Human</h3>
+              <p><span class="faction">Secret Agent</span> · Agent Pistol</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-clown-tree.webp" alt="Clown Tree" width="217" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Clown Tree</h3>
+              <p><span class="faction">Clown</span> · Balloon Animals</p>
+            </li>
+            <li class="climber">
+              <div class="climber-stand">
+                <img src="/landing/climber-millhouse.webp" alt="Millhouse" width="384" height="440" loading="lazy" decoding="async" />
+              </div>
+              <h3>Millhouse</h3>
+              <p><span class="faction">Milly</span> · Baguette</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------- Yeti Jump -->
+      <!--
+        The CLAY Hackathon collab (amendment 6, decision D). A row pointing at
+        `/yeti`, which is a section of this site rather than another game.
+
+        Deliberately **not** an eighth card in the characters section above:
+        Lofi climbs in Yeti Jump and not in Cosmic Jump, and a climber on the
+        Cosmic Jump roster that cannot be chosen there would be a promise the
+        start screen does not keep.
+      -->
+      <section class="band" id="yeti-jump">
+        <div class="shell">
+          <div class="card wide collab">
+            <div class="collab-words">
+              <p class="eyebrow">Collab</p>
+              <h2 class="heading small">Yeti Jump — Lofi the Yeti x Sui</h2>
+              <p>
+                Our CLAY Hackathon climb: the same game with Lofi the Yeti and his
+                snowball, a section of its own, and a leaderboard of its own. It is open
+                to everyone — no invite code needed.
+              </p>
+              <p>
+                <a class="pill pill-gold" href="/yeti">Visit Yeti Jump</a>
+              </p>
+            </div>
+            <div class="collab-art" aria-hidden="true">
+              <img
+                src="/landing/climber-lofi-the-yeti.webp"
+                alt=""
+                width="293"
+                height="440"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------- power-ups and enemies -->
+      <section class="band" id="powerups">
+        <div class="shell stack">
+          <div>
+            <p class="eyebrow">Power-ups</p>
+            <h2 class="heading small">Grab them. Stack them.</h2>
+            <ul class="powerups">
+              <li class="powerup">
+                <img src="/landing/powerup-spring-shoes.webp" alt="" width="160" height="180" loading="lazy" decoding="async" />
+                <div>
+                  <h3>Spring Shoes</h3>
+                  <p>Every bounce goes half as high again.</p>
+                </div>
+              </li>
+              <li class="powerup">
+                <img src="/landing/powerup-bubble.webp" alt="" width="179" height="180" loading="lazy" decoding="async" />
+                <div>
+                  <h3>Bubble</h3>
+                  <p>Shrugs off one hit, or one bad landing.</p>
+                </div>
+              </li>
+              <li class="powerup">
+                <img src="/landing/powerup-halo.webp" alt="" width="275" height="180" loading="lazy" decoding="async" />
+                <div>
+                  <h3>Halo</h3>
+                  <p>Saves you from one fall and puts you back.</p>
+                </div>
+              </li>
+              <li class="powerup">
+                <img src="/landing/powerup-rocket.webp" alt="" width="170" height="180" loading="lazy" decoding="async" />
+                <div>
+                  <h3>Rocket</h3>
+                  <p>Blasts you straight up, untouchable.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="enemies card wide">
+            <div class="enemies-words">
+              <p class="eyebrow">Enemies</p>
+              <h2 class="heading small">Shoot first. Land second.</h2>
+              <p>
+                Walruses lounge on platforms, Squids reach out with a tentacle, and
+                Robots wind up a punch. Clear them before you land, or find another way
+                up.
+              </p>
+            </div>
+            <div class="enemies-art" aria-hidden="true">
+              <img src="/landing/enemy-walrus.webp" alt="" width="313" height="360" loading="lazy" decoding="async" />
+              <img src="/landing/enemy-squid.webp" alt="" width="361" height="360" loading="lazy" decoding="async" />
+              <img src="/landing/enemy-robot.webp" alt="" width="243" height="360" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------- fair play -->
+      <section class="band sky" id="fair-play">
+        <img class="sky-art" src="/landing/calm-sky.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <div class="sky-wash">
+          <div class="shell fair">
+            <div class="fair-words">
+              <p class="eyebrow">Fair play</p>
+              <h2 class="heading">Every climb is checked</h2>
+              <p class="bright">
+                Your phone never sends a score. It sends the climb itself, and our server
+                plays it back move by move under the same rules before it reaches the
+                leaderboard. If the replay does not match, the score does not count.
+              </p>
+            </div>
+            <ul class="fair-list">
+              <li>
+                <h3>Daily and monthly leaderboards</h3>
+                <p>A fresh race every day, and a monthly table for the most consistent climbers.</p>
+              </li>
+              <li>
+                <h3>Watch any climb back</h3>
+                <p>Every verified run can be replayed, so the best climbs can be studied and shared.</p>
+              </li>
+              <li>
+                <h3>No peeking ahead</h3>
+                <p>The column is handed out as you climb, so nobody can map it out in advance.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------- coming to Sui -->
+      <section class="band" id="sui">
+        <div class="shell">
+          <div class="split">
+            <div>
+              <p class="eyebrow">Coming to Sui</p>
+              <h2 class="heading">Your climber, your collection</h2>
+            </div>
+            <p class="aside">
+              The game comes first. Once it is finished, these arrive on the Sui
+              blockchain.
+            </p>
+          </div>
+          <div class="cards four">
+            <article class="card">
+              <p class="chip">Coming soon</p>
+              <h3>Wallet sign-in</h3>
+              <p>Connect a Sui wallet to keep your name, runs and collection in one place.</p>
+            </article>
+            <article class="card">
+              <p class="chip">Coming soon</p>
+              <h3>Collectible cosmetics</h3>
+              <p>Skins and extras for your climber, owned by you as NFTs.</p>
+            </article>
+            <article class="card">
+              <p class="chip">Coming soon</p>
+              <h3>Marketplace</h3>
+              <p>Trade cosmetics with other climbers.</p>
+            </article>
+            <article class="card">
+              <p class="chip">Coming soon</p>
+              <h3>Competitions</h3>
+              <p>Climbing events with prizes, decided by verified runs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------- roadmap -->
+      <section class="band shaded" id="roadmap">
+        <div class="shell">
+          <p class="eyebrow">Roadmap</p>
+          <h2 class="heading">Where we are heading</h2>
+          <ol class="roadmap">
+            <li class="now">
+              <p class="stage">Now</p>
+              <h3>Private beta</h3>
+              <p>Friends and invited players climb, report bugs and help tune the game.</p>
+            </li>
+            <li>
+              <p class="stage">Next</p>
+              <h3>Public launch</h3>
+              <p>Open to everyone, with daily and monthly leaderboards.</p>
+            </li>
+            <li>
+              <p class="stage">Then</p>
+              <h3>Sui wallet and cosmetics</h3>
+              <p>Sign in with Sui and collect cosmetics for your climber.</p>
+            </li>
+            <li>
+              <p class="stage">Later</p>
+              <h3>Marketplace, competitions and collabs</h3>
+              <p>Trading, prize events and collab cosmetics with partner communities.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------- collabs and community -->
+      <section class="band" id="community">
+        <div class="shell together">
+          <div class="collabs">
+            <p class="eyebrow dark">Collabs</p>
+            <h2 class="heading small">Bring your community to the climb</h2>
+            <p>
+              Running an NFT project or a community on Sui? We are lining up partners for
+              collab cosmetics and co-hosted climbing competitions.
+            </p>
+            <p class="partner" data-partner>
+              <span class="pill pill-ink" data-partner-empty>Partner contact coming soon</span>
+            </p>
+          </div>
+
+          <div class="card join">
+            <p class="eyebrow">Community</p>
+            <h2 class="heading small">Join the climb</h2>
+            <p>Get beta invites, see the top climbs and hear about launch first.</p>
+            <ul class="links">
+              <li class="link-row" data-community="x">
+                <span class="link-name">X</span>
+                <span class="link-state">Link coming soon</span>
+              </li>
+              <li class="link-row" data-community="discord">
+                <span class="link-name">Discord</span>
+                <span class="link-state">Link coming soon</span>
+              </li>
+              <li class="link-row" data-community="telegram">
+                <span class="link-name">Telegram</span>
+                <span class="link-state">Link coming soon</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <span class="footer-mark">
+          <img src="/brand/badge.svg" alt="" width="40" height="42" loading="lazy" />
+          <img src="/brand/logo-platform.svg" alt="Cosmic Jump" width="150" height="53" loading="lazy" />
+        </span>
+        <p class="small">
+          © 2026 Cosmic Jump. An independent game, not affiliated with Mysten Labs or the Sui
+          Foundation.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/landing/landing.ts"></script>
+  </body>
+</html>
