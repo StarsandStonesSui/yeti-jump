@@ -44,7 +44,6 @@ COPY tools/badges/package.json ./tools/badges/
 # repository - but it is a workspace package, and `--frozen-lockfile` wants
 # every workspace manifest present or it refuses to install at all.
 COPY tools/music/package.json ./tools/music/
-COPY tools/solver/package.json ./tools/solver/
 
 # The whole workspace, development dependencies included: Vite builds the
 # client and tsx runs the server, and both are development dependencies.

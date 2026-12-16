@@ -227,9 +227,9 @@ solver's own test, which went with the solver (below).
 - **The hosting configuration**, and every key and secret.
 
 The code here is copied unchanged from the project's private repository, from
-the version the live site runs. The only edits are to `package.json` and
-`pnpm-lock.yaml`, which lose the solver's entries so that the install works
-without it.
+the version the live site runs. The only edits are to `package.json`,
+`pnpm-lock.yaml` and the `Dockerfile`, which lose the solver's entries so that
+the install and the image build work without it.
 
 ## Credits
 
